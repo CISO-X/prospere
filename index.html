@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Prospere — Пауза перед ответом | НИУ ВШЭ</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET (High-Tech Editorial / Apple Keynote Dark)
+    ===================================================================== */
+    :root {
+      --bg: #111817;
+      --bg-elevated: #101521;
+      --card: #1b2622;
+      --card-hover: #23322c;
+      --border: #37473e;
+      --border-soft: rgba(255, 255, 255, 0.07);
+      --text: #f1f5ee;
+      --text-muted: #b6c4bc;
+      --text-dim: #a0b0a7;
+
+      --indigo: #6366F1;
+      --blue: #3B82F6;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --coral: #EF4444;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 92px;
+    }
+
+    @media (min-width: 860px) {
+      body { padding-bottom: 48px; }
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* =====================================================================
+       HEADER & NAVIGATION
+    ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 24, 23, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 13px;
+    }
+
+    @media (min-width: 860px) {
+      .nav-desktop { display: flex; }
+    }
+
+    .nav-btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(99, 102, 241, 0.28));
+      box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.45);
+    }
+
+    /* Mobile Bottom Navigation */
+    .nav-mobile {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      background: rgba(17, 24, 23, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 860px) {
+      .nav-mobile { display: none; }
+    }
+
+    .nav-mob-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .nav-mob-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.8;
+    }
+
+    .nav-mob-btn.active {
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    /* =====================================================================
+       LAYOUT & COMMON COMPONENTS
+    ===================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.28s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #818CF8;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .eyebrow.blue { color: #60A5FA; }
+    .eyebrow.emerald { color: #34D399; }
+    .eyebrow.amber { color: #FBBF24; }
+
+    h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: #fff;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #fff;
+    }
+
+    .sub-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 24px; }
+    }
+
+    .card-soft {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      min-height: 44px;
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.4);
+      filter: brightness(1.06);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, var(--emerald));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.26);
+    }
+
+    .btn-emerald:hover { filter: brightness(1.07); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #36415C;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 12px;
+      min-height: 36px;
+      border-radius: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .pill-blue { background: rgba(59, 130, 246, 0.14); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .pill-indigo { background: rgba(99, 102, 241, 0.16); color: #C7D2FE; border: 1px solid rgba(99, 102, 241, 0.32); }
+    .pill-emerald { background: rgba(16, 185, 129, 0.14); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.32); }
+    .pill-amber { background: rgba(245, 158, 11, 0.14); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.32); }
+    .pill-coral { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.32); }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .callout-blue {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.26);
+      color: #DBEAFE;
+    }
+
+    .callout-amber {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #FEF3C7;
+    }
+
+    .callout-emerald {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #D1FAE5;
+    }
+
+    /* Inputs & Range Sliders */
+    .input, .textarea, .select {
+      width: 100%;
+      background: #0D111B;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .input::placeholder, .textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    /* Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-preset {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .chip-preset:hover {
+      color: #fff;
+      border-color: #3E4B69;
+    }
+
+    /* =====================================================================
+       TAB 2: TWO COLUMNS & 4C
+    ===================================================================== */
+    .col-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .col-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #0D111B;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .col-item-del {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .col-item-del:hover {
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+    }
+
+    .quote-stage {
+      background: linear-gradient(145deg, #141B2D, #0E1320);
+      border: 1px solid rgba(99, 102, 241, 0.36);
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-stage::before {
+      content: "“";
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      font-size: 96px;
+      line-height: 1;
+      color: rgba(99, 102, 241, 0.12);
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .quote-text {
+      font-size: clamp(17px, 2.6vw, 22px);
+      font-weight: 700;
+      line-height: 1.38;
+      color: #fff;
+      letter-spacing: -0.015em;
+      margin-top: 6px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #0E131E;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.16s ease;
+    }
+
+    .check-card:hover { border-color: #3A4663; }
+
+    .check-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       TAB 4: CASE STUDY & R1-R4 INVESTIGATION
+    ===================================================================== */
+    .segmented {
+      display: inline-flex;
+      background: #0D111B;
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: rgba(59, 130, 246, 0.22);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.45);
+    }
+
+    .seg-btn.active-amber {
+      background: rgba(245, 158, 11, 0.2);
+      color: #FDE68A;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45);
+    }
+
+    .seg-btn.active-emerald {
+      background: rgba(16, 185, 129, 0.2);
+      color: #A7F3D0;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45);
+    }
+
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .timeline-rail { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .tl-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: #0E131E;
+      border: 1px solid var(--border);
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .tl-btn:hover { border-color: #425072; }
+
+    .tl-btn.active {
+      background: linear-gradient(145deg, rgba(99, 102, 241, 0.22), rgba(59, 130, 246, 0.15));
+      border-color: var(--indigo);
+    }
+
+    .tl-year {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+    }
+
+    .tl-tag {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* =====================================================================
+       TAB 5: A6 PRINTABLE PROTOTYPE CARD
+    ===================================================================== */
+    .a6-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .a6-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .a6-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 430px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .a6-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .a6-step {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .a6-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .qr-link {
+      display: block;
+      width: 100px;
+      height: 100px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .qr-link img { display: block; width: 100%; height: auto; }
+    .qr-box p { margin: 4px 0; color: var(--text-muted); font-size: 0.875rem; }
+    .qr-url { color: #b9efc6; overflow-wrap: anywhere; font-size: 0.875rem; }
+
+    .research-list { padding-inline-start: 1.3rem; }
+    .research-list li + li { margin-top: 0.6rem; }
+    .research-details summary { cursor: pointer; font-weight: 700; }
+    .research-details[open] summary { margin-bottom: 0.75rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(16, 22, 36, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #A7F3D0;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       PRINT STYLES (Clean A6 / A4 Printout)
+    ===================================================================== */
+    /* Оформление экранной версии */
+    @media screen {
+      :root { --action: #b9efc6; }
+
+      .topbar-inner { padding-block: 14px; }
+      .brand-mark {
+        background: var(--action);
+        color: #17251d;
+        box-shadow: none;
+        border-radius: 50%;
+        font-size: 17px;
+      }
+      .brand-title { font-size: 1rem; }
+      .brand-sub { font-size: 0.75rem; }
+      .nav-btn { font-size: 0.875rem; }
+      .nav-btn.active, .nav-mob-btn.active {
+        background: #2b4034;
+        color: var(--action);
+        box-shadow: none;
+      }
+
+      .container { padding-top: clamp(18px, 4vw, 42px); }
+      .section-head h2 { font-size: clamp(1.65rem, 4vw, 2.45rem); }
+      .eyebrow { font-size: 0.75rem; }
+      .sub-meta { font-size: 0.875rem; }
+      .callout { font-size: 1rem; }
+      .card { box-shadow: 0 12px 35px #0002; }
+      .btn { font-size: 0.9375rem; }
+      .btn-sm { font-size: 0.875rem; }
+      :focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+
+      @media (max-width: 620px) {
+        .nav-mob-btn { min-height: 48px; font-size: 0.6875rem; }
+        .card, .a6-card { padding: 16px; }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .tab-panel { animation: none; }
+    }
+
+    [hidden] { display: none !important; }
+    @media screen {
+      :root {
+        --bg: #0c1716;
+        --card: #152421;
+        --border: #344a42;
+        --text: #f0f3e8;
+        --action: #d3efae;
+        --text-muted: #b4c6ba;
+      }
+      body { background: var(--bg); padding-bottom: max(90px, calc(80px + env(safe-area-inset-bottom))); }
+      .topbar { background: #0c1716f2; }
+      .topbar-inner { max-width: 1200px; padding: 14px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left)); }
+      .brand-mark { width: 38px; height: 38px; font-size: 19px; }
+      .brand-title { font-size: 1.08rem; }
+      .container { max-width: 1200px; padding: clamp(14px, 2.4vw, 36px) 18px 0; }
+      .nav-desktop { margin-left: auto; }
+      .share-button { border: 1px solid var(--border); border-radius: 100px; padding: 0 16px; height: 44px; color: var(--action); font-weight: 650; }
+      .cover { display:grid; grid-template-columns: 1.08fr 1fr; overflow:hidden; position: relative; isolation:isolate; border: 1px solid #3c574a; border-radius: 28px; background: radial-gradient(ellipse at 87% 45%, #254e41, transparent 53%), #152923; }
+      .cover-copy { z-index: 1; padding: clamp(30px,4.6vw,64px) 12px clamp(30px,4.6vw,64px) clamp(30px,4.6vw,64px); grid-column:1; grid-row:1; }
+      .kicker { font: 650 .77rem/1.5 var(--font); text-transform: uppercase; letter-spacing:.12em; color:var(--action); }
+      .live-dot { display:inline-block; width:.55rem; height:.55rem; background:var(--action); border-radius:50%; margin-right:6px; }
+      .cover h1 { font: normal clamp(3.9rem,6.1vw,5.75rem)/.93 Georgia,serif; color:#f1f3de; letter-spacing:-.06em; margin:clamp(22px,3vw,40px) 0 20px; }
+      .cover h1 em { font-weight:normal; color:var(--action); }
+      .cover-description { max-width:34ch; color:#d5e0d4; font-size:clamp(1rem,1.3vw,1.18rem); line-height:1.55; }
+      .cover-actions,.work-actions { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-top:26px; }
+      .action { background:var(--action); color:#10291e; padding:13px 22px; border-radius:14px; min-height:50px; font-size:1rem; font-weight:750; }
+      .action:disabled { background:#34483e; color:#bdcbbf; cursor:default; }
+      .action:enabled:hover { background:#e4ffbd; }
+      .text-action { text-decoration: underline; text-underline-offset:4px; color:#d6e8d5; padding:8px 0; min-height:44px; font-size:.96rem; }
+      .cover-art { grid-column:2; grid-row:1; position:relative; min-width:0; }
+      #wave-art { position:absolute; inset:0; width:100%; height:100%; }
+      .path-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0; }
+      .path-grid button { display:grid; gap:4px; text-align:left; padding:24px; background:var(--card); border:1px solid var(--border); border-radius:20px; }
+      .path-grid button:hover { border-color:#7f9b85; }
+      .path-grid strong { font:normal clamp(1.45rem,2.4vw,2.2rem)/1.2 Georgia,serif; margin:4px 0; }
+      .path-grid button>span:last-child { color:var(--text-muted); }
+      .practice-work { max-width:680px; margin:0 auto; padding:0 clamp(0px,1vw,12px); }
+      .work-head,.scale-labels { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--text-muted); font-size:.88rem; }
+      .work-head { margin:2px 0 18px; }
+      .work-step { display:grid; gap:18px; padding:clamp(22px,5vw,44px); border:1px solid var(--border); border-radius:24px; background:var(--card); }
+      .work-step h2 { font:normal clamp(2.1rem,5vw,3.8rem)/1.06 Georgia,serif; letter-spacing:-.035em; color:#f0f4e4; }
+      .work-step h2:focus { outline:none; }
+      .work-step>p:not(.kicker) { color:var(--text-muted); }
+      .work-step label { font-weight:650; }
+      .rating { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+      .rating button,.reply-presets button { border:1px solid #536c5f; border-radius:12px; min-height:48px; color:#e4eddd; background:#1b3028; }
+      .rating button { font-size:1.15rem; font-weight:650; }
+      .rating button[aria-pressed=true],.rating button:hover { color:#14231a; background:var(--action); }
+      .scale-labels { font-size:.83rem; }
+      .hint summary, .record-list summary { cursor:pointer; padding:12px 0; }
+      .hint p { color:var(--text-muted); margin:4px 0; }
+      .reply-presets { display:flex; flex-wrap:wrap; gap:8px; }
+      .reply-presets button { font-size:.92rem; padding:7px 12px; }
+      .breath-visual { position:relative; width:min(240px,72%); aspect-ratio:1; display:grid; place-items:center; margin:4px auto; }
+      .breath-halo { position:absolute; inset:8%; border:1px solid #a6d8ad; border-radius:50%; background:radial-gradient(circle at 30% 20%,#618164,#26483a 70%); box-shadow:0 0 0 8px #adebc018,0 0 0 20px #adebc009; transform:scale(.75); }
+      .breath-visual[data-phase=in] .breath-halo { animation:inhale 4s ease-in-out both; }
+      .breath-visual[data-phase=out] .breath-halo { animation:exhale 6s ease-in-out both; }
+      @keyframes inhale { from {transform:scale(.75)} to {transform:scale(1)} }
+      @keyframes exhale { from {transform:scale(1)} to {transform:scale(.75)} }
+      .breath-readout { position:relative; text-align:center; }
+      .breath-readout strong { display:block; font:normal 2.25rem/1.1 Georgia,serif; }
+      .breath-readout span { font-size:.85rem; }
+      #result-reply { border-left:3px solid var(--action); padding-left:16px; font-size:1.2rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+      .result-pair { display:flex; gap:12px; }
+      .result-pair>div { flex:1; display:grid; background:#22352c; padding:14px; border-radius:12px; }
+      .result-pair span { font-size:.88rem; color:var(--text-muted); }
+      .record-list { color:var(--text-muted); }
+      .record-list ol { padding-left:24px; }
+      .record-list li { margin:8px 0; overflow-wrap:anywhere; }
+      .qr-feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,340px); gap:24px; align-items:center; padding:clamp(20px,4vw,44px); border:1px solid var(--border); border-radius:24px; background:var(--card); margin-bottom:22px; }
+      .qr-feature h3,dialog h2 { font:normal clamp(1.8rem,4vw,3rem)/1.12 Georgia,serif; }
+      .qr-feature p { margin:12px 0; }
+      .qr-feature img,.qr-large { display:block; width:100%; height:auto; background:white; }
+      .qr-link { width:144px; height:144px; max-width:100%; }
+      dialog { margin:auto; width:min(32rem,calc(100% - 24px)); max-height:calc(100dvh - 24px); overflow:auto; background:#182922; color:var(--text); border:1px solid #63816b; border-radius:20px; padding:clamp(16px,4vw,32px); }
+      dialog::backdrop { background:#06100de3; }
+      dialog h2 { margin:8px 0 16px; }
+      #qr-dialog { width:min(calc(100vw - 24px),calc(70dvh + 4rem)); text-align:center; }
+      #qr-dialog .work-actions { justify-content:center; margin-top:14px; }
+      .qr-large { width:min(100%,66dvh); margin:12px auto; }
+      a.action { display:inline-flex; align-items:center; text-decoration:none; }
+      dialog .btn,dialog .action { margin-top:12px; }
+      .modal-close { float:right; border:1px solid var(--border); border-radius:50%; width:44px; height:44px; font-size:1.4rem; }
+      dialog h2 { padding-right:42px; }
+      .grid-2>*,.grid-3>*,.stack,.section-head>*,.card,.card-soft { min-width:0; }
+      .input,.textarea,.select { font-size:1rem; }
+      .input:focus,.textarea:focus { border-color:var(--action); }
+      .section-head h2 { text-wrap:balance; }
+      .btn,.seg-btn,.tl-btn,.chip-preset,.col-item-del { min-height:44px; }
+      .col-item span,.quote-text { overflow-wrap:anywhere; }
+      .btn-primary { background:var(--action); color:#14281a; }
+      .expanded-tool>summary { cursor:pointer; font-weight:650; }
+      .expanded-tool[open]>summary { margin-bottom:18px; }
+      .expanded-tool>div+div { margin-top:14px; }
+      :focus-visible { outline:2px solid #d3efae; outline-offset:3px; }
+      @media(max-width:700px) {
+        .container { padding:12px max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left)); }
+        .topbar-inner { padding-block:8px; }
+        .cover { display:flex; flex-direction:column; border-radius:22px; }
+        .cover-art { height:clamp(128px,38vw,204px); margin-bottom:-12px; }
+        .cover-copy { padding:12px 22px 20px; }
+        .cover h1 { font-size:clamp(2.95rem,12.5vw,4.7rem); margin:12px 0; }
+        .cover-actions { display:grid; gap:2px; margin-top:16px; }
+        .cover-actions button { width:100%; }
+        .cover-description { max-width:38ch; line-height:1.45; }
+        .path-grid { grid-template-columns:1fr; gap:8px; margin:10px 0; }
+        .path-grid button { padding:16px 20px; }
+        .qr-feature { display:flex; flex-direction:column-reverse; gap:16px; align-items:stretch; }
+        .qr-feature img { width:min(100%,360px); margin:auto; }
+        .qr-box { flex-wrap:wrap; }
+        .qr-link { width:min(200px,100%); height:auto; }
+        .work-head { margin-bottom:8px; }
+        .work-step { gap:14px; padding:20px 16px; }
+        .nav-mob-btn { font-size:.75rem; min-height:48px; }
+        .card,.a6-card { padding:16px; }
+        .reply-presets { gap:6px; }
+        .work-actions { margin-top:0; }
+        .research-details summary { font-size:1rem; }
+      }
+      @media(max-height:700px) and (max-width:700px) { .cover-art { height:95px; } }
+      @media(max-height:500px) and (orientation:landscape) {
+        #qr-dialog { width:min(94vw,48rem); padding:12px 18px; }
+        #qr-dialog[open] { display:grid; grid-template-columns:auto 1fr; gap:0 20px; align-items:center; }
+        #qr-dialog form { grid-column:2; justify-self:end; }
+        #qr-dialog .qr-destination { grid-column:1; grid-row:1 / 4; }
+        #qr-dialog h2 { grid-column:2; padding:0; margin:4px 0; font-size:1.8rem; }
+        #qr-dialog .work-actions { grid-column:2; margin:0; }
+        #qr-dialog .qr-large { width:min(66dvh,42vw); margin:0; }
+        .cover { display:grid; grid-template-columns:1.55fr 1fr; }
+        .cover-art { grid-column:2; height:auto; margin:0; }
+        .cover-copy { padding:16px 0 16px 20px; }
+        .cover h1 { font-size:clamp(2rem,4.5vw,3rem); margin:4px 0; }
+        .cover h1 br { display:none; }
+        .cover h1 em::before { content:" "; }
+        .cover-description { font-size:.94rem; line-height:1.3; }
+        .cover-actions { display:flex; margin-top:8px; gap:0 12px; }
+        .cover-actions button { width:auto; min-height:44px; }
+        .cover .action { padding-block:8px; }
+        .breath-visual { width:min(125px,25vw); }
+      }
+      @media(prefers-reduced-motion:reduce) {
+        *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+      }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+      }
+      .topbar, .nav-mobile, .toast,
+      .tab-panel:not(#tab-a6), .no-print {
+        display: none !important;
+      }
+      #tab-a6 {
+        display: block !important;
+        animation: none !important;
+      }
+      .container {
+        max-width: none !important;
+        padding: 0 !important;
+      }
+      .a6-grid {
+        grid-template-columns: 105mm 105mm !important;
+        gap: 10mm !important;
+        justify-content: center;
+      }
+      .a6-card {
+        width: 105mm !important;
+        min-height: 148mm !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1.2pt solid #111827 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        padding: 5mm !important;
+        break-inside: avoid;
+      }
+      .a6-card *, .a6-header, .a6-step, .qr-box {
+        color: #111827 !important;
+        background: transparent !important;
+        border-color: #CBD5E1 !important;
+      }
+      .a6-num {
+        border: 1pt solid #111827 !important;
+        background: #F1F5F9 !important;
+        color: #111827 !important;
+      }
+      .qr-link { width: 36mm; height: 36mm; }
+      dialog { display:none !important; }
+      .qr-box { gap:3mm; padding:2mm; }
+      .a6-card .stack-sm { gap:1.5mm; }
+      .a6-header { padding-bottom:1mm; margin-bottom:2mm; }
+      .a6-step { padding:1.5mm 2mm; }
+      .qr-box { margin-top:2mm; }
+      .qr-box p { display:none; }
+      .qr-url { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-text">Готово</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Ⅱ</span>
+        <div class="brand-text">
+          <div class="brand-title">Prospere</div>
+          <div class="brand-sub">НИУ ВШЭ · 2026</div>
+        </div>
+      </div>
+
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <button class="nav-btn active" data-tab="seconds" onclick="switchTab('seconds')">Секунды</button>
+        <button class="nav-btn" data-tab="months" onclick="switchTab('months')">Месяцы</button>
+        <button class="nav-btn" data-tab="years" onclick="switchTab('years')">Годы</button>
+        <button class="nav-btn" data-tab="case" onclick="switchTab('case')">Исследование</button>
+        <button class="nav-btn" data-tab="a6" onclick="switchTab('a6')">Карточка A6</button>
+      </nav>
+      <button class="share-button" onclick="showQR()">QR-код</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =====================================================================
+         TAB 1: СЕКУНДЫ — SOS-ПРОТОКОЛ ПАУЗЫ (60 СЕК)
+    ===================================================================== -->
+    <section id="tab-seconds" class="tab-panel active">
+      <div id="practice-home">
+        <div class="cover">
+          <div class="cover-art" aria-hidden="true"><canvas id="wave-art"></canvas></div>
+          <div class="cover-copy">
+            <p class="kicker"><span class="live-dot"></span> Практика на минуту</p>
+            <h1>Пауза перед<br><em>ответом.</em></h1>
+            <p class="cover-description">Когда замечание задело, дайте себе минуту. Почувствуйте опору и выберите первую фразу.</p>
+            <div class="cover-actions">
+              <button class="action" onclick="openPractice()">Начать паузу</button>
+              <button class="text-action" onclick="switchTab('case')">Исследование об Уилле Смите</button>
+            </div>
+          </div>
+        </div>
+        <div class="path-grid">
+          <button onclick="switchTab('months')"><span class="kicker">Месяцы</span><strong>Когда меняется роль</strong><span>Что потеряно и что осталось со мной?</span></button>
+          <button onclick="switchTab('years')"><span class="kicker">Годы</span><strong>Как меня видят другие</strong><span>Пять вопросов о своём публичном образе.</span></button>
+        </div>
+        <details id="past-practices" class="record-list" hidden><summary>Мои прохождения</summary><ol id="record-items"></ol><p id="legacy-records"></p></details>
+      </div>
+      <div id="practice-work" class="practice-work" hidden>
+        <div class="work-head"><button class="text-action" id="work-back" type="button">Назад</button><span id="work-progress"></span></div>
+        <section class="work-step" data-stage="before">
+          <h2 tabindex="-1">Какое сейчас напряжение?</h2>
+          <p>Вспомните недавнее замечание. Выберите свою оценку от 1 до 10.</p>
+          <div class="rating" data-rating="before" role="group" aria-label="Напряжение до паузы"></div>
+          <div class="scale-labels"><span>1 · Спокойно</span><span>10 · Очень сильно</span></div>
+          <details class="hint"><summary>Взять учебную ситуацию</summary><p>На защите коллега говорит, что в вашем расчёте ошибка. Конкретную строку он не называет. Как вы себя чувствуете?</p></details>
+        </section>
+        <section class="work-step" data-stage="breathe" hidden>
+          <h2 tabindex="-1">Почувствуйте опору</h2>
+          <p>Поставьте стопы на пол. Сделайте три спокойных дыхательных цикла в удобном темпе.</p>
+          <div class="breath-visual"><div class="breath-halo"></div><div class="breath-readout"><strong id="breath-word"></strong><span id="breath-count"></span></div></div>
+          <button class="action" onclick="setStage('reply')">Перейти к ответу</button>
+        </section>
+        <section class="work-step" data-stage="reply" hidden>
+          <h2 tabindex="-1">Что вы скажете?</h2>
+          <p>Назовите чувство про себя. Запишите одну фразу или возьмите пример.</p>
+          <div class="reply-presets">
+            <button type="button" data-phrase="Покажите строку, которую нужно проверить. Я сверю её с таблицей.">Уточнить факт</button>
+            <button type="button" data-phrase="Я ошибся в расчёте. Давайте сверим данные и договоримся об исправлении.">Признать ошибку</button>
+            <button type="button" data-phrase="Давайте после встречи обсудим это вдвоём и проверим исходные данные.">Предложить разговор</button>
+          </div>
+          <label for="first-reply">Моя первая фраза</label>
+          <textarea id="first-reply" class="textarea" rows="3" placeholder="Я бы сказал(а)…"></textarea>
+          <button id="review-reply" class="action" onclick="setStage('after')">К последней оценке</button>
+        </section>
+        <section class="work-step" data-stage="after" hidden>
+          <h2 tabindex="-1">Что с напряжением теперь?</h2>
+          <p>Выберите оценку после паузы. Можно поставить ту же цифру.</p>
+          <div class="rating" data-rating="after" role="group" aria-label="Напряжение после паузы"></div>
+          <div class="scale-labels"><span>1 · Спокойно</span><span>10 · Очень сильно</span></div>
+          <button id="save-pair" class="action" onclick="finishPractice()">Сохранить результат</button>
+        </section>
+        <section class="work-step" data-stage="done" hidden>
+          <p class="kicker">Практика завершена</p>
+          <h2 tabindex="-1">Ваша первая фраза</h2>
+          <blockquote id="result-reply"></blockquote>
+          <div class="result-pair"><div><span>До паузы</span><strong id="result-before"></strong></div><div><span>После паузы</span><strong id="result-after"></strong></div></div>
+          <p id="practice-history" class="sub-meta"></p>
+          <div class="work-actions"><button class="action" onclick="again()">Новая пауза</button><button class="text-action" onclick="copyPractice()">Скопировать итог</button></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: МЕСЯЦЫ — КОНСТРУКТОР «ДВЕ КОЛОНКИ И 4С»
+    ===================================================================== -->
+    <section id="tab-months" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Горизонт 2 · Месяцы</span>
+          <h2>После смены роли</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="loadCaseExample('smith')">Посмотреть пример Смита</button>
+          <button class="btn btn-ghost btn-sm" onclick="loadCaseExample('r4')">Посмотреть пример Р4</button>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="callout callout-amber">
+          После смены роли запишите одну потерю и один навык, который сохранился. Выберите небольшую задачу, где вы сможете его применить.</div>
+
+        <div class="grid-2">
+          <!-- Left Column: Loss -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="color:#FCA5A5;">1. Что я потерял(а)</h3>
+              <span class="pill pill-coral">Ориентация на потерю</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input aria-label="Добавить потерю" id="loss-input" class="input" type="text" placeholder="Например: статус, проект, иллюзия контроля..." onkeydown="if(event.key==='Enter') addColumnItem('loss')" />
+              <button class="btn btn-ghost" style="padding:0 16px;" aria-label="Добавить потерю в список" onclick="addColumnItem('loss')">+</button>
+            </div>
+            <div class="chip-wrap" style="margin-top:10px;">
+              <button class="chip-preset" onclick="addColumnItem('loss', 'Должность и привычный статус')">+ Статус</button>
+              <button class="chip-preset" onclick="addColumnItem('loss', 'Ощущение полного контроля')">+ Контроль</button>
+              <button class="chip-preset" onclick="addColumnItem('loss', 'Образ «непогрешимого» лидера')">+ Образ идеального</button>
+            </div>
+            <ul id="loss-list" class="col-list"></ul>
+          </div>
+
+          <!-- Right Column: Continuity -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="color:#6EE7B7;">2. Что во мне осталось неизменным</h3>
+              <span class="pill pill-emerald">Непрерывность 4С</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input aria-label="Добавить навык" id="keep-input" class="input" type="text" placeholder="Например: ценности, ремесло, способность собирать людей..." onkeydown="if(event.key==='Enter') addColumnItem('keep')" />
+              <button class="btn btn-ghost" style="padding:0 16px;" aria-label="Добавить навык в список" onclick="addColumnItem('keep')">+</button>
+            </div>
+            <div class="chip-wrap" style="margin-top:10px;">
+              <button class="chip-preset" onclick="addColumnItem('keep', 'Профессиональное ядро и опыт')">+ Проф. ядро</button>
+              <button class="chip-preset" onclick="addColumnItem('keep', 'Способность вести и собирать людей')">+ Собирать людей</button>
+              <button class="chip-preset" onclick="addColumnItem('keep', 'Живой интерес к делу')">+ Интерес к делу</button>
+            </div>
+            <ul id="keep-list" class="col-list"></ul>
+          </div>
+        </div>
+
+        <details class="card expanded-tool"><summary>Собрать личную фразу</summary>
+          <div>
+            <h3>Генератор «Интегративной фразы»</h3>
+            <p class="sub-meta" style="margin-top:3px;">Соединяет неизменное ядро, отказ от старой маски и новую осознанную опору.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="stack-sm">
+              <label for="ip-core" style="font-size:12px; color:var(--text-muted);">Я — [кто я в основе]</label>
+              <input id="ip-core" class="input" type="text" oninput="updatePhrase()" />
+            </div>
+            <div class="stack-sm">
+              <label for="ip-mask" style="font-size:12px; color:var(--text-muted);">который(ая) больше не [старая маска]</label>
+              <input id="ip-mask" class="input" type="text" oninput="updatePhrase()" />
+            </div>
+            <div class="stack-sm">
+              <label for="ip-anchor" style="font-size:12px; color:var(--text-muted);">и выбирает [новая опора]</label>
+              <input id="ip-anchor" class="input" type="text" oninput="updatePhrase()" />
+            </div>
+          </div>
+
+          <div class="quote-stage">
+            <span class="eyebrow" style="margin-bottom:2px;">Личная интегративная фраза</span>
+            <p id="ip-preview" class="quote-text"></p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <button class="btn btn-primary btn-sm" onclick="copyPhrase()">Скопировать фразу</button>
+              <button class="btn btn-ghost btn-sm" onclick="downloadPhrasePng()">Скачать карточку (PNG)</button>
+            </div>
+          </div>
+
+          <div class="card-soft" style="font-size:12.5px; color:var(--text-muted);">
+            <strong style="color:#93C5FD;">Пример непрерывности (раздел 1.2):</strong> Смит сохранил сценический образ и комическую манеру при переходе из музыки на телевидение.
+          </div>
+        </details>
+
+        <div class="card stack">
+          <h3>Одна проба на ближайшую неделю</h3>
+          <p>Выберите задачу для сохранившегося навыка и договоритесь с коллегой об обратной связи.</p>
+          <label class="stack-sm">
+            <span>Навык и задача</span>
+            <textarea class="textarea" rows="2" data-note="months-0" placeholder="Например, провести разбор одной сложной задачи"></textarea>
+          </label>
+          <label class="stack-sm">
+            <span>Договорённость</span>
+            <textarea class="textarea" rows="2" data-note="months-1" placeholder="С кем, когда и какой результат вы сверите"></textarea>
+          </label>
+          <label class="stack-sm">
+            <span>Результат и обратная связь</span>
+            <textarea class="textarea" rows="2" data-note="months-2" placeholder="Что получилось и что вы измените в следующий раз"></textarea>
+          </label>
+        </div>
+
+        <details class="card expanded-tool"><summary>Проверить рассказ по модели 4С</summary>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3>Чек-лист проверки достоверности 4С</h3>
+              <p class="sub-meta">Четыре признака рассказа об идентичности и разговор с коллегой</p>
+            </div>
+            <span id="c4-badge" class="pill pill-emerald">0 / 5 выполнено</span>
+          </div>
+
+          <div class="grid-2">
+            <label class="check-card">
+              <input type="checkbox" data-c4="0" onchange="toggle4C(0, this.checked)" />
+              <div>
+                <strong style="font-size:13.5px; display:block;">1. Достоверность (Credibility)</strong>
+                <span style="font-size:12px; color:var(--text-muted);">История опирается на реальные факты, а не на «успешный успех из Forbes».</span>
+              </div>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" data-c4="1" onchange="toggle4C(1, this.checked)" />
+              <div>
+                <strong style="font-size:13.5px; display:block;">2. Связность (Coherence)</strong>
+                <span style="font-size:12px; color:var(--text-muted);">Ясно, как прошлый опыт и потеря связаны с нынешним решением.</span>
+              </div>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" data-c4="2" onchange="toggle4C(2, this.checked)" />
+              <div>
+                <strong style="font-size:13.5px; display:block;">3. Непрерывность (Continuity)</strong>
+                <span style="font-size:12px; color:var(--text-muted);">Зафиксировано ядро личности, которое осталось неизменным после потери.</span>
+              </div>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" data-c4="3" onchange="toggle4C(3, this.checked)" />
+              <div>
+                <strong style="font-size:13.5px; display:block;">4. Причинность (Causality)</strong>
+                <span style="font-size:12px; color:var(--text-muted);">Я могу объяснить, как связываю прошлый опыт с нынешним решением, и назвать основания этой связи.</span>
+              </div>
+            </label>
+          </div>
+
+          <label class="check-card" style="border-color:rgba(99, 102, 241, 0.4); background:rgba(99, 102, 241, 0.08);">
+            <input type="checkbox" data-c4="4" onchange="toggle4C(4, this.checked)" />
+            <div>
+              <strong style="font-size:13.5px; display:block; color:#C7D2FE;">5. Проверено с «человеком-зеркалом»?</strong>
+              <span style="font-size:12px; color:#CBD5E1;">Я проговорил(а) эту историю вслух с человеком, который честно скажет, если я снова надеваю маску.</span>
+            </div>
+          </label>
+        </details>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: ГОДЫ — АУДИТ ПУБЛИЧНОГО ОБРАЗА
+    ===================================================================== -->
+    <section id="tab-years" class="tab-panel">
+      <div class="section-head"><div><h2>Аудит публичного образа</h2><p class="sub-meta">Выберите конкретную ситуацию и вернитесь к вопросам через квартал.</p></div></div>
+      <div class="card stack">
+          <label class="stack-sm">
+            <span>Какие роли для вас важны, даже если их не замечают?</span>
+            <textarea class="textarea" rows="2" data-note="audit-0" placeholder="Например, наставник для новых коллег"></textarea>
+          </label>
+          <label class="stack-sm">
+            <span>Критику какой роли вам труднее всего выслушать?</span>
+            <textarea class="textarea" rows="2" data-note="audit-1" placeholder="Вспомните последнее замечание и свой ответ"></textarea>
+          </label>
+          <label class="stack-sm">
+            <span>Где публичное описание расходится с вашим опытом?</span>
+            <textarea class="textarea" rows="2" data-note="audit-2" placeholder="Что вы сказали публично и что переживали"></textarea>
+          </label>
+          <label class="stack-sm">
+            <span>Как вы оцениваете результат и самочувствие по отдельности?</span>
+            <textarea class="textarea" rows="2" data-note="audit-3" placeholder="Что удалось и как вы себя при этом чувствовали"></textarea>
+          </label>
+          <label class="stack-sm">
+            <span>Кто видел ситуацию и что вы у него спросите?</span>
+            <textarea class="textarea" rows="2" data-note="audit-4" placeholder="Запишите один вопрос для коллеги"></textarea>
+          </label>
+        <p id="previous-audit-contact" class="sub-meta"></p>
+        <p class="sub-meta">Ответы остаются в этом браузере.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: КЕЙС И ДАННЫЕ Р1–Р4 (ИНТЕРАКТИВНОЕ РАССЛЕДОВАНИЕ)
+    ===================================================================== -->
+    <section id="tab-case" class="tab-panel">
+      <div class="section-head"><div><h2>Сила через потерю</h2><p class="sub-meta">Как Уилл Смит пересобирал свою идентичность</p></div></div>
+      <div class="stack">
+        <article class="card stack-sm">
+          <h3>Можно ли считать Уилла Смита осознанным лидером?</h3>
+          <p>В отдельных решениях он проявлял признаки осознанного лидерства. По его рассказу, он пересмотрел описание семейной сцены, выслушав мать. После церемонии «Оскар» он признал ответственность за свой поступок. Для вывода об устойчивом стиле лидерства нужны повторные наблюдения в сопоставимых ситуациях.</p>
+          <p class="sub-meta"><a class="qr-url" href="https://docs.google.com/document/d/16_WT188gwBieoLQqSnulaMaES4lPG29FCeZNjlLseUE/edit?tab=t.0">Полный исследовательский отчёт и источники</a></p>
+        </article>
+        <article class="card stack">
+          <h3>Что известно о шести эпизодах</h3>
+          <div class="segmented" role="group" aria-label="Ракурс эпизода">
+            <button id="tri-btn-both" class="seg-btn active" onclick="setTriMode('both')">Сравнить рядом</button>
+            <button id="tri-btn-mask" class="seg-btn" onclick="setTriMode('mask')">Рассказ Смита</button>
+            <button id="tri-btn-fact" class="seg-btn" onclick="setTriMode('fact')">Сверка источников</button>
+          </div>
+          <div id="timeline-rail" class="timeline-rail"></div>
+          <div id="timeline-panel"></div>
+        </article>
+        <article class="card stack">
+          <h3>Как проверяли публичные свидетельства</h3>
+          <p>В шести интервью отобрали 67 фрагментов, из которых 62 вошли в первичную разметку. При строгом и расширенном правилах решение о включении совпало в 64 из 67 случаев. Полный набор кодов совпал в 45 из 60 совместно включённых фрагментов. Это сравнение правил разметки с помощью ИИ. Независимую разметку вторым человеком не проводили.</p>
+          <ul class="research-list">
+            <li>Признания уязвимости встречаются до церемонии 2022 года. Вопросы в беседах различались, поэтому сравнивать частоту таких признаний по годам нельзя.</li>
+            <li>В интервью Тревору Ноа Смит в двух фрагментах (D17 и D24) объясняет обстоятельства и признаёт ответственность. О том, что он думал в момент удара, можно судить лишь по его более позднему рассказу.</li>
+          </ul>
+        </article>
+        <article class="card stack">
+          <h3>Четыре интервью с руководителями</h3>
+          <p>У Р1, Р2 и Р4 лично значимая сторона ситуации получила более высокую оценку, чем сам повод. У Р3 серьёзность собственной ошибки оказалась выше. Четыре эпизода помогли разработать карточку.</p>
+          <div id="h3-bars" class="grid-2"></div>
+        </article>
+        <details class="card research-details">
+          <summary>Как планируется проверить карточку</summary>
+          <div class="stack-sm">
+            <p>Пилот рассчитан на восемь добровольцев. В первой попытке у всех обычная пауза. Во второй четверо используют карточку, четверо снова делают обычную паузу. Порядок двух сценариев меняется между участниками.</p>
+            <p>Два оценщика независимо проверяют первый ответ по трём признакам. Участник уточняет спорный факт или признаёт ошибку, говорит уважительно и предлагает выполнимый следующий шаг. За каждый признак начисляется один балл.</p>
+            <p>Пилот ещё не проводился. Напряжение и качество ответа оцениваются отдельно.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5: КАРТОЧКА A6 (ПРОТОТИП ДЛЯ ЖЮРИ)
+    ===================================================================== -->
+    <section id="tab-a6" class="tab-panel">
+      <div class="section-head no-print">
+        <div>
+          <span class="eyebrow">Памятка для печати</span>
+          <h2>Двусторонняя карточка A6</h2>
+        </div>
+        <button class="btn btn-primary" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+          Распечатать / Сохранить в PDF
+        </button>
+      </div>
+
+      <div class="qr-feature no-print">
+        <div><h3>Открыть на телефоне</h3><p>Наведите камеру на код, чтобы перейти к упражнению.</p>
+          <button class="action" onclick="showQR()">Увеличить QR-код</button></div>
+        <a href="https://ciso-x.github.io/prospere/#seconds"><img alt="Открыть практику на телефоне" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMTQ4bW0iIGhlaWdodD0iMTQ4bW0iIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE0OCAxNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgZmlsbD0id2hpdGUiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48cGF0aCBkPSJNMTYsMTZIMjBWMjBIMTZ6TTIwLDE2SDI0VjIwSDIwek0yNCwxNkgyOFYyMEgyNHpNMjgsMTZIMzJWMjBIMjh6TTMyLDE2SDM2VjIwSDMyek0zNiwxNkg0MFYyMEgzNnpNNDAsMTZINDRWMjBINDB6TTUyLDE2SDU2VjIwSDUyek01NiwxNkg2MFYyMEg1NnpNNjAsMTZINjRWMjBINjB6TTY0LDE2SDY4VjIwSDY0ek03MiwxNkg3NlYyMEg3MnpNNzYsMTZIODBWMjBINzZ6TTg0LDE2SDg4VjIwSDg0ek04OCwxNkg5MlYyMEg4OHpNOTIsMTZIOTZWMjBIOTJ6TTEwNCwxNkgxMDhWMjBIMTA0ek0xMDgsMTZIMTEyVjIwSDEwOHpNMTEyLDE2SDExNlYyMEgxMTJ6TTExNiwxNkgxMjBWMjBIMTE2ek0xMjAsMTZIMTI0VjIwSDEyMHpNMTI0LDE2SDEyOFYyMEgxMjR6TTEyOCwxNkgxMzJWMjBIMTI4ek0xNiwyMEgyMFYyNEgxNnpNNDAsMjBINDRWMjRINDB6TTUyLDIwSDU2VjI0SDUyek01NiwyMEg2MFYyNEg1NnpNNjAsMjBINjRWMjRINjB6TTY0LDIwSDY4VjI0SDY0ek03MiwyMEg3NlYyNEg3MnpNNzYsMjBIODBWMjRINzZ6TTg0LDIwSDg4VjI0SDg0ek0xMDQsMjBIMTA4VjI0SDEwNHpNMTI4LDIwSDEzMlYyNEgxMjh6TTE2LDI0SDIwVjI4SDE2ek0yNCwyNEgyOFYyOEgyNHpNMjgsMjRIMzJWMjhIMjh6TTMyLDI0SDM2VjI4SDMyek00MCwyNEg0NFYyOEg0MHpNNTIsMjRINTZWMjhINTJ6TTYwLDI0SDY0VjI4SDYwek02NCwyNEg2OFYyOEg2NHpNNzIsMjRINzZWMjhINzJ6TTc2LDI0SDgwVjI4SDc2ek04MCwyNEg4NFYyOEg4MHpNODQsMjRIODhWMjhIODR6TTkyLDI0SDk2VjI4SDkyek05NiwyNEgxMDBWMjhIOTZ6TTEwNCwyNEgxMDhWMjhIMTA0ek0xMTIsMjRIMTE2VjI4SDExMnpNMTE2LDI0SDEyMFYyOEgxMTZ6TTEyMCwyNEgxMjRWMjhIMTIwek0xMjgsMjRIMTMyVjI4SDEyOHpNMTYsMjhIMjBWMzJIMTZ6TTI0LDI4SDI4VjMySDI0ek0yOCwyOEgzMlYzMkgyOHpNMzIsMjhIMzZWMzJIMzJ6TTQwLDI4SDQ0VjMySDQwek03MiwyOEg3NlYzMkg3MnpNNzYsMjhIODBWMzJINzZ6TTgwLDI4SDg0VjMySDgwek04OCwyOEg5MlYzMkg4OHpNMTA0LDI4SDEwOFYzMkgxMDR6TTExMiwyOEgxMTZWMzJIMTEyek0xMTYsMjhIMTIwVjMySDExNnpNMTIwLDI4SDEyNFYzMkgxMjB6TTEyOCwyOEgxMzJWMzJIMTI4ek0xNiwzMkgyMFYzNkgxNnpNMjQsMzJIMjhWMzZIMjR6TTI4LDMySDMyVjM2SDI4ek0zMiwzMkgzNlYzNkgzMnpNNDAsMzJINDRWMzZINDB6TTUyLDMySDU2VjM2SDUyek02MCwzMkg2NFYzNkg2MHpNNjQsMzJINjhWMzZINjR6TTY4LDMySDcyVjM2SDY4ek03MiwzMkg3NlYzNkg3MnpNNzYsMzJIODBWMzZINzZ6TTgwLDMySDg0VjM2SDgwek04NCwzMkg4OFYzNkg4NHpNODgsMzJIOTJWMzZIODh6TTk2LDMySDEwMFYzNkg5NnpNMTA0LDMySDEwOFYzNkgxMDR6TTExMiwzMkgxMTZWMzZIMTEyek0xMTYsMzJIMTIwVjM2SDExNnpNMTIwLDMySDEyNFYzNkgxMjB6TTEyOCwzMkgxMzJWMzZIMTI4ek0xNiwzNkgyMFY0MEgxNnpNNDAsMzZINDRWNDBINDB6TTQ4LDM2SDUyVjQwSDQ4ek01MiwzNkg1NlY0MEg1MnpNNjQsMzZINjhWNDBINjR6TTcyLDM2SDc2VjQwSDcyek03NiwzNkg4MFY0MEg3NnpNODAsMzZIODRWNDBIODB6TTg0LDM2SDg4VjQwSDg0ek04OCwzNkg5MlY0MEg4OHpNOTIsMzZIOTZWNDBIOTJ6TTk2LDM2SDEwMFY0MEg5NnpNMTA0LDM2SDEwOFY0MEgxMDR6TTEyOCwzNkgxMzJWNDBIMTI4ek0xNiw0MEgyMFY0NEgxNnpNMjAsNDBIMjRWNDRIMjB6TTI0LDQwSDI4VjQ0SDI0ek0yOCw0MEgzMlY0NEgyOHpNMzIsNDBIMzZWNDRIMzJ6TTM2LDQwSDQwVjQ0SDM2ek00MCw0MEg0NFY0NEg0MHpNNDgsNDBINTJWNDRINDh6TTU2LDQwSDYwVjQ0SDU2ek02NCw0MEg2OFY0NEg2NHpNNzIsNDBINzZWNDRINzJ6TTgwLDQwSDg0VjQ0SDgwek04OCw0MEg5MlY0NEg4OHpNOTYsNDBIMTAwVjQ0SDk2ek0xMDQsNDBIMTA4VjQ0SDEwNHpNMTA4LDQwSDExMlY0NEgxMDh6TTExMiw0MEgxMTZWNDRIMTEyek0xMTYsNDBIMTIwVjQ0SDExNnpNMTIwLDQwSDEyNFY0NEgxMjB6TTEyNCw0MEgxMjhWNDRIMTI0ek0xMjgsNDBIMTMyVjQ0SDEyOHpNNTIsNDRINTZWNDhINTJ6TTU2LDQ0SDYwVjQ4SDU2ek02MCw0NEg2NFY0OEg2MHpNNzIsNDRINzZWNDhINzJ6TTgwLDQ0SDg0VjQ4SDgwek04NCw0NEg4OFY0OEg4NHpNODgsNDRIOTJWNDhIODh6TTkyLDQ0SDk2VjQ4SDkyek0xNiw0OEgyMFY1MkgxNnpNMjgsNDhIMzJWNTJIMjh6TTM2LDQ4SDQwVjUySDM2ek00MCw0OEg0NFY1Mkg0MHpNNDgsNDhINTJWNTJINDh6TTYwLDQ4SDY0VjUySDYwek02OCw0OEg3MlY1Mkg2OHpNNzIsNDhINzZWNTJINzJ6TTgwLDQ4SDg0VjUySDgwek04OCw0OEg5MlY1Mkg4OHpNMTAwLDQ4SDEwNFY1MkgxMDB6TTEwOCw0OEgxMTJWNTJIMTA4ek0yNCw1MkgyOFY1NkgyNHpNMjgsNTJIMzJWNTZIMjh6TTMyLDUySDM2VjU2SDMyek00NCw1Mkg0OFY1Nkg0NHpNNDgsNTJINTJWNTZINDh6TTU2LDUySDYwVjU2SDU2ek02NCw1Mkg2OFY1Nkg2NHpNOTYsNTJIMTAwVjU2SDk2ek0xMDAsNTJIMTA0VjU2SDEwMHpNMTA0LDUySDEwOFY1NkgxMDR6TTEwOCw1MkgxMTJWNTZIMTA4ek0xMTYsNTJIMTIwVjU2SDExNnpNMTI4LDUySDEzMlY1NkgxMjh6TTE2LDU2SDIwVjYwSDE2ek0yNCw1NkgyOFY2MEgyNHpNMjgsNTZIMzJWNjBIMjh6TTMyLDU2SDM2VjYwSDMyek00MCw1Nkg0NFY2MEg0MHpNNDQsNTZINDhWNjBINDR6TTQ4LDU2SDUyVjYwSDQ4ek01Miw1Nkg1NlY2MEg1MnpNNTYsNTZINjBWNjBINTZ6TTgwLDU2SDg0VjYwSDgwek04NCw1Nkg4OFY2MEg4NHpNOTIsNTZIOTZWNjBIOTJ6TTEwMCw1NkgxMDRWNjBIMTAwek0xMDQsNTZIMTA4VjYwSDEwNHpNMTA4LDU2SDExMlY2MEgxMDh6TTExNiw1NkgxMjBWNjBIMTE2ek0xMjAsNTZIMTI0VjYwSDEyMHpNMTI0LDU2SDEyOFY2MEgxMjR6TTI0LDYwSDI4VjY0SDI0ek0yOCw2MEgzMlY2NEgyOHpNNDQsNjBINDhWNjRINDR6TTQ4LDYwSDUyVjY0SDQ4ek01Niw2MEg2MFY2NEg1NnpNNjQsNjBINjhWNjRINjR6TTY4LDYwSDcyVjY0SDY4ek04MCw2MEg4NFY2NEg4MHpNODgsNjBIOTJWNjRIODh6TTkyLDYwSDk2VjY0SDkyek0xMDgsNjBIMTEyVjY0SDEwOHpNMTEyLDYwSDExNlY2NEgxMTJ6TTEyMCw2MEgxMjRWNjRIMTIwek0xMjQsNjBIMTI4VjY0SDEyNHpNMTYsNjRIMjBWNjhIMTZ6TTIwLDY0SDI0VjY4SDIwek0yOCw2NEgzMlY2OEgyOHpNNDAsNjRINDRWNjhINDB6TTQ0LDY0SDQ4VjY4SDQ0ek01Niw2NEg2MFY2OEg1NnpNNjgsNjRINzJWNjhINjh6TTc2LDY0SDgwVjY4SDc2ek04MCw2NEg4NFY2OEg4MHpNODQsNjRIODhWNjhIODR6TTEwMCw2NEgxMDRWNjhIMTAwek0xMDQsNjRIMTA4VjY4SDEwNHpNMTE2LDY0SDEyMFY2OEgxMTZ6TTEyNCw2NEgxMjhWNjhIMTI0ek0xMjgsNjRIMTMyVjY4SDEyOHpNMjQsNjhIMjhWNzJIMjR6TTI4LDY4SDMyVjcySDI4ek0zMiw2OEgzNlY3MkgzMnpNMzYsNjhINDBWNzJIMzZ6TTQ0LDY4SDQ4VjcySDQ0ek00OCw2OEg1MlY3Mkg0OHpNNTIsNjhINTZWNzJINTJ6TTYwLDY4SDY0VjcySDYwek02NCw2OEg2OFY3Mkg2NHpNNjgsNjhINzJWNzJINjh6TTgwLDY4SDg0VjcySDgwek04NCw2OEg4OFY3Mkg4NHpNODgsNjhIOTJWNzJIODh6TTkyLDY4SDk2VjcySDkyek05Niw2OEgxMDBWNzJIOTZ6TTE2LDcySDIwVjc2SDE2ek0yMCw3MkgyNFY3NkgyMHpNMjQsNzJIMjhWNzZIMjR6TTM2LDcySDQwVjc2SDM2ek00MCw3Mkg0NFY3Nkg0MHpNNDQsNzJINDhWNzZINDR6TTQ4LDcySDUyVjc2SDQ4ek01Niw3Mkg2MFY3Nkg1NnpNNjAsNzJINjRWNzZINjB6TTY4LDcySDcyVjc2SDY4ek03Miw3Mkg3NlY3Nkg3MnpNODQsNzJIODhWNzZIODR6TTg4LDcySDkyVjc2SDg4ek0xMTYsNzJIMTIwVjc2SDExNnpNMTIwLDcySDEyNFY3NkgxMjB6TTEyNCw3MkgxMjhWNzZIMTI0ek0xMjgsNzJIMTMyVjc2SDEyOHpNMjAsNzZIMjRWODBIMjB6TTI0LDc2SDI4VjgwSDI0ek0zMiw3NkgzNlY4MEgzMnpNNDQsNzZINDhWODBINDR6TTQ4LDc2SDUyVjgwSDQ4ek01Niw3Nkg2MFY4MEg1NnpNNjQsNzZINjhWODBINjR6TTY4LDc2SDcyVjgwSDY4ek03Niw3Nkg4MFY4MEg3NnpNODAsNzZIODRWODBIODB6TTg0LDc2SDg4VjgwSDg0ek05Miw3Nkg5NlY4MEg5MnpNMTAwLDc2SDEwNFY4MEgxMDB6TTEwOCw3NkgxMTJWODBIMTA4ek0xMTYsNzZIMTIwVjgwSDExNnpNMTI0LDc2SDEyOFY4MEgxMjR6TTE2LDgwSDIwVjg0SDE2ek0yOCw4MEgzMlY4NEgyOHpNMzIsODBIMzZWODRIMzJ6TTQwLDgwSDQ0Vjg0SDQwek00OCw4MEg1MlY4NEg0OHpNNTYsODBINjBWODRINTZ6TTg0LDgwSDg4Vjg0SDg0ek05Niw4MEgxMDBWODRIOTZ6TTEwOCw4MEgxMTJWODRIMTA4ek0xMjQsODBIMTI4Vjg0SDEyNHpNMjAsODRIMjRWODhIMjB6TTY0LDg0SDY4Vjg4SDY0ek02OCw4NEg3MlY4OEg2OHpNNzIsODRINzZWODhINzJ6TTgwLDg0SDg0Vjg4SDgwek04OCw4NEg5MlY4OEg4OHpNMTAwLDg0SDEwNFY4OEgxMDB6TTEwNCw4NEgxMDhWODhIMTA0ek0xMDgsODRIMTEyVjg4SDEwOHpNMTE2LDg0SDEyMFY4OEgxMTZ6TTEyOCw4NEgxMzJWODhIMTI4ek0xNiw4OEgyMFY5MkgxNnpNMzIsODhIMzZWOTJIMzJ6TTM2LDg4SDQwVjkySDM2ek00MCw4OEg0NFY5Mkg0MHpNNTYsODhINjBWOTJINTZ6TTgwLDg4SDg0VjkySDgwek04NCw4OEg4OFY5Mkg4NHpNODgsODhIOTJWOTJIODh6TTk2LDg4SDEwMFY5Mkg5NnpNMTAwLDg4SDEwNFY5MkgxMDB6TTEwOCw4OEgxMTJWOTJIMTA4ek0xMTIsODhIMTE2VjkySDExMnpNMTI0LDg4SDEyOFY5MkgxMjR6TTEyOCw4OEgxMzJWOTJIMTI4ek0yNCw5MkgyOFY5NkgyNHpNMzIsOTJIMzZWOTZIMzJ6TTQ4LDkySDUyVjk2SDQ4ek01Niw5Mkg2MFY5Nkg1NnpNNjAsOTJINjRWOTZINjB6TTgwLDkySDg0Vjk2SDgwek04NCw5Mkg4OFY5Nkg4NHpNOTYsOTJIMTAwVjk2SDk2ek0xMDAsOTJIMTA0Vjk2SDEwMHpNMTA4LDkySDExMlY5NkgxMDh6TTExMiw5MkgxMTZWOTZIMTEyek0xMjQsOTJIMTI4Vjk2SDEyNHpNMTI4LDkySDEzMlY5NkgxMjh6TTE2LDk2SDIwVjEwMEgxNnpNMjQsOTZIMjhWMTAwSDI0ek0yOCw5NkgzMlYxMDBIMjh6TTMyLDk2SDM2VjEwMEgzMnpNMzYsOTZINDBWMTAwSDM2ek00MCw5Nkg0NFYxMDBINDB6TTQ0LDk2SDQ4VjEwMEg0NHpNNDgsOTZINTJWMTAwSDQ4ek01Niw5Nkg2MFYxMDBINTZ6TTY0LDk2SDY4VjEwMEg2NHpNNjgsOTZINzJWMTAwSDY4ek03Miw5Nkg3NlYxMDBINzJ6TTk2LDk2SDEwMFYxMDBIOTZ6TTEwMCw5NkgxMDRWMTAwSDEwMHpNMTA0LDk2SDEwOFYxMDBIMTA0ek0xMDgsOTZIMTEyVjEwMEgxMDh6TTExMiw5NkgxMTZWMTAwSDExMnpNMTIwLDk2SDEyNFYxMDBIMTIwek00OCwxMDBINTJWMTA0SDQ4ek02NCwxMDBINjhWMTA0SDY0ek02OCwxMDBINzJWMTA0SDY4ek03MiwxMDBINzZWMTA0SDcyek04MCwxMDBIODRWMTA0SDgwek05NiwxMDBIMTAwVjEwNEg5NnpNMTEyLDEwMEgxMTZWMTA0SDExMnpNMTIwLDEwMEgxMjRWMTA0SDEyMHpNMTI0LDEwMEgxMjhWMTA0SDEyNHpNMTI4LDEwMEgxMzJWMTA0SDEyOHpNMTYsMTA0SDIwVjEwOEgxNnpNMjAsMTA0SDI0VjEwOEgyMHpNMjQsMTA0SDI4VjEwOEgyNHpNMjgsMTA0SDMyVjEwOEgyOHpNMzIsMTA0SDM2VjEwOEgzMnpNMzYsMTA0SDQwVjEwOEgzNnpNNDAsMTA0SDQ0VjEwOEg0MHpNNTIsMTA0SDU2VjEwOEg1MnpNNjAsMTA0SDY0VjEwOEg2MHpNNzIsMTA0SDc2VjEwOEg3MnpNODAsMTA0SDg0VjEwOEg4MHpNODQsMTA0SDg4VjEwOEg4NHpNOTYsMTA0SDEwMFYxMDhIOTZ6TTEwNCwxMDRIMTA4VjEwOEgxMDR6TTExMiwxMDRIMTE2VjEwOEgxMTJ6TTEyNCwxMDRIMTI4VjEwOEgxMjR6TTE2LDEwOEgyMFYxMTJIMTZ6TTQwLDEwOEg0NFYxMTJINDB6TTQ4LDEwOEg1MlYxMTJINDh6TTUyLDEwOEg1NlYxMTJINTJ6TTU2LDEwOEg2MFYxMTJINTZ6TTY4LDEwOEg3MlYxMTJINjh6TTc2LDEwOEg4MFYxMTJINzZ6TTgwLDEwOEg4NFYxMTJIODB6TTg4LDEwOEg5MlYxMTJIODh6TTk2LDEwOEgxMDBWMTEySDk2ek0xMTIsMTA4SDExNlYxMTJIMTEyek0xMTYsMTA4SDEyMFYxMTJIMTE2ek0xMjAsMTA4SDEyNFYxMTJIMTIwek0xMjQsMTA4SDEyOFYxMTJIMTI0ek0xMjgsMTA4SDEzMlYxMTJIMTI4ek0xNiwxMTJIMjBWMTE2SDE2ek0yNCwxMTJIMjhWMTE2SDI0ek0yOCwxMTJIMzJWMTE2SDI4ek0zMiwxMTJIMzZWMTE2SDMyek00MCwxMTJINDRWMTE2SDQwek01NiwxMTJINjBWMTE2SDU2ek02MCwxMTJINjRWMTE2SDYwek03MiwxMTJINzZWMTE2SDcyek04MCwxMTJIODRWMTE2SDgwek04NCwxMTJIODhWMTE2SDg0ek05NiwxMTJIMTAwVjExNkg5NnpNMTAwLDExMkgxMDRWMTE2SDEwMHpNMTA0LDExMkgxMDhWMTE2SDEwNHpNMTA4LDExMkgxMTJWMTE2SDEwOHpNMTEyLDExMkgxMTZWMTE2SDExMnpNMTYsMTE2SDIwVjEyMEgxNnpNMjQsMTE2SDI4VjEyMEgyNHpNMjgsMTE2SDMyVjEyMEgyOHpNMzIsMTE2SDM2VjEyMEgzMnpNNDAsMTE2SDQ0VjEyMEg0MHpNNDgsMTE2SDUyVjEyMEg0OHpNNTIsMTE2SDU2VjEyMEg1MnpNNTYsMTE2SDYwVjEyMEg1NnpNNjgsMTE2SDcyVjEyMEg2OHpNODQsMTE2SDg4VjEyMEg4NHpNODgsMTE2SDkyVjEyMEg4OHpNOTIsMTE2SDk2VjEyMEg5MnpNMTA0LDExNkgxMDhWMTIwSDEwNHpNMTA4LDExNkgxMTJWMTIwSDEwOHpNMTEyLDExNkgxMTZWMTIwSDExMnpNMTE2LDExNkgxMjBWMTIwSDExNnpNMTIwLDExNkgxMjRWMTIwSDEyMHpNMTI0LDExNkgxMjhWMTIwSDEyNHpNMTYsMTIwSDIwVjEyNEgxNnpNMjQsMTIwSDI4VjEyNEgyNHpNMjgsMTIwSDMyVjEyNEgyOHpNMzIsMTIwSDM2VjEyNEgzMnpNNDAsMTIwSDQ0VjEyNEg0MHpNNTIsMTIwSDU2VjEyNEg1MnpNNzIsMTIwSDc2VjEyNEg3MnpNODAsMTIwSDg0VjEyNEg4MHpNODgsMTIwSDkyVjEyNEg4OHpNOTYsMTIwSDEwMFYxMjRIOTZ6TTExMiwxMjBIMTE2VjEyNEgxMTJ6TTExNiwxMjBIMTIwVjEyNEgxMTZ6TTEyMCwxMjBIMTI0VjEyNEgxMjB6TTEyOCwxMjBIMTMyVjEyNEgxMjh6TTE2LDEyNEgyMFYxMjhIMTZ6TTQwLDEyNEg0NFYxMjhINDB6TTU2LDEyNEg2MFYxMjhINTZ6TTcyLDEyNEg3NlYxMjhINzJ6TTc2LDEyNEg4MFYxMjhINzZ6TTg0LDEyNEg4OFYxMjhIODR6TTg4LDEyNEg5MlYxMjhIODh6TTkyLDEyNEg5NlYxMjhIOTJ6TTk2LDEyNEgxMDBWMTI4SDk2ek0xMTIsMTI0SDExNlYxMjhIMTEyek0xMjQsMTI0SDEyOFYxMjhIMTI0ek0xNiwxMjhIMjBWMTMySDE2ek0yMCwxMjhIMjRWMTMySDIwek0yNCwxMjhIMjhWMTMySDI0ek0yOCwxMjhIMzJWMTMySDI4ek0zMiwxMjhIMzZWMTMySDMyek0zNiwxMjhINDBWMTMySDM2ek00MCwxMjhINDRWMTMySDQwek00OCwxMjhINTJWMTMySDQ4ek01MiwxMjhINTZWMTMySDUyek04MCwxMjhIODRWMTMySDgwek04NCwxMjhIODhWMTMySDg0ek05NiwxMjhIMTAwVjEzMkg5NnpNMTAwLDEyOEgxMDRWMTMySDEwMHpNMTA0LDEyOEgxMDhWMTMySDEwNHpNMTEyLDEyOEgxMTZWMTMySDExMnpNMTE2LDEyOEgxMjBWMTMySDExNnpNMTI0LDEyOEgxMjhWMTMySDEyNHoiIGlkPSJxci1wYXRoIiBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0ibm9uemVybyIgc3Ryb2tlPSJub25lIi8+PC9zdmc+"></a>
+      </div>
+      <div class="a6-grid">
+        <!-- FRONT SIDE -->
+        <div class="a6-card">
+          <div>
+            <div class="a6-header">
+              <span>Лицевая сторона · Формат A6</span>
+              <span>НИУ ВШЭ · Prospere 2026</span>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <div style="font-size:11px; font-weight:700; color:#60A5FA; text-transform:uppercase; letter-spacing:0.08em;">Горизонт 1 · Секунды</div>
+              <h3 style="font-size:21px; margin-top:3px;">Опора — Выдох — Слово — Выбор</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">60-секундный протокол паузы до автоматической реакции</p>
+            </div>
+
+            <div class="stack-sm">
+              <div class="a6-step">
+                <span class="a6-num" style="background:rgba(16,185,129,0.2); color:#6EE7B7;">1</span>
+                <div style="font-size:12.5px;">
+                  <strong>Опора.</strong> Почувствуйте, как стопы стоят на полу.
+                </div>
+              </div>
+              <div class="a6-step">
+                <span class="a6-num" style="background:rgba(59,130,246,0.2); color:#93C5FD;">2</span>
+                <div style="font-size:12.5px;">
+                  <strong>Выдох.</strong> Сделайте три спокойных дыхательных цикла в удобном темпе.
+                </div>
+              </div>
+              <div class="a6-step">
+                <span class="a6-num" style="background:rgba(99,102,241,0.22); color:#C7D2FE;">3</span>
+                <div style="font-size:12.5px;">
+                  <strong>Слово.</strong> Назовите своё чувство одним словом.
+                </div>
+              </div>
+              <div class="a6-step">
+                <span class="a6-num" style="background:rgba(245,158,11,0.2); color:#FCD34D;">4</span>
+                <div style="font-size:12.5px;">
+                  <strong>Выбор.</strong> Что произошло и что меня задело? Уточните замечание, покажите источник, договоритесь о разговоре наедине или предложите исправление.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:16px; display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-muted);">
+            <div>Напряжение до ____ / 10. После ____ / 10.<br>Первая фраза ________________________________</div>
+          </div>
+        </div>
+
+        <!-- BACK SIDE -->
+        <div class="a6-card">
+          <div>
+            <div class="a6-header">
+              <span>Оборотная сторона · Формат A6</span>
+              <span>Месяцы и Годы</span>
+            </div>
+
+            <div class="stack-sm">
+              <div style="padding:11px 13px; border-radius:12px; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25);">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#FCD34D; letter-spacing:0.06em;">Горизонт 2 · Правило двух колонок</div>
+                <p style="font-size:12px; margin-top:4px; line-height:1.45;">
+                  Запишите, что утрачено и какой навык сохранился. Выберите задачу на неделю и договоритесь с коллегой об обратной связи.
+                </p>
+              </div>
+
+              <div style="margin-top:4px;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#6EE7B7; letter-spacing:0.06em; margin-bottom:6px;">Горизонт 3 · 5 вопросов аудита маски</div>
+                <ol style="padding-left:18px; font-size:12px; color:#E2E8F0; display:flex; flex-direction:column; gap:5px; line-height:1.4;">
+                  <li>Какие мои роли важны, даже если их не замечают?</li>
+                  <li>Критику какой роли мне труднее выслушать?</li>
+                  <li>Где публичное описание расходится с моим опытом?</li>
+                  <li>Как я оцениваю результат и самочувствие по отдельности?</li>
+                  <li>Кто видел ситуацию и даст обратную связь?</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-box">
+            <a class="qr-link" href="https://ciso-x.github.io/prospere/#seconds" aria-label="Открыть протокол паузы">
+              <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMTQ4bW0iIGhlaWdodD0iMTQ4bW0iIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE0OCAxNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgZmlsbD0id2hpdGUiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48cGF0aCBkPSJNMTYsMTZIMjBWMjBIMTZ6TTIwLDE2SDI0VjIwSDIwek0yNCwxNkgyOFYyMEgyNHpNMjgsMTZIMzJWMjBIMjh6TTMyLDE2SDM2VjIwSDMyek0zNiwxNkg0MFYyMEgzNnpNNDAsMTZINDRWMjBINDB6TTUyLDE2SDU2VjIwSDUyek01NiwxNkg2MFYyMEg1NnpNNjAsMTZINjRWMjBINjB6TTY0LDE2SDY4VjIwSDY0ek03MiwxNkg3NlYyMEg3MnpNNzYsMTZIODBWMjBINzZ6TTg0LDE2SDg4VjIwSDg0ek04OCwxNkg5MlYyMEg4OHpNOTIsMTZIOTZWMjBIOTJ6TTEwNCwxNkgxMDhWMjBIMTA0ek0xMDgsMTZIMTEyVjIwSDEwOHpNMTEyLDE2SDExNlYyMEgxMTJ6TTExNiwxNkgxMjBWMjBIMTE2ek0xMjAsMTZIMTI0VjIwSDEyMHpNMTI0LDE2SDEyOFYyMEgxMjR6TTEyOCwxNkgxMzJWMjBIMTI4ek0xNiwyMEgyMFYyNEgxNnpNNDAsMjBINDRWMjRINDB6TTUyLDIwSDU2VjI0SDUyek01NiwyMEg2MFYyNEg1NnpNNjAsMjBINjRWMjRINjB6TTY0LDIwSDY4VjI0SDY0ek03MiwyMEg3NlYyNEg3MnpNNzYsMjBIODBWMjRINzZ6TTg0LDIwSDg4VjI0SDg0ek0xMDQsMjBIMTA4VjI0SDEwNHpNMTI4LDIwSDEzMlYyNEgxMjh6TTE2LDI0SDIwVjI4SDE2ek0yNCwyNEgyOFYyOEgyNHpNMjgsMjRIMzJWMjhIMjh6TTMyLDI0SDM2VjI4SDMyek00MCwyNEg0NFYyOEg0MHpNNTIsMjRINTZWMjhINTJ6TTYwLDI0SDY0VjI4SDYwek02NCwyNEg2OFYyOEg2NHpNNzIsMjRINzZWMjhINzJ6TTc2LDI0SDgwVjI4SDc2ek04MCwyNEg4NFYyOEg4MHpNODQsMjRIODhWMjhIODR6TTkyLDI0SDk2VjI4SDkyek05NiwyNEgxMDBWMjhIOTZ6TTEwNCwyNEgxMDhWMjhIMTA0ek0xMTIsMjRIMTE2VjI4SDExMnpNMTE2LDI0SDEyMFYyOEgxMTZ6TTEyMCwyNEgxMjRWMjhIMTIwek0xMjgsMjRIMTMyVjI4SDEyOHpNMTYsMjhIMjBWMzJIMTZ6TTI0LDI4SDI4VjMySDI0ek0yOCwyOEgzMlYzMkgyOHpNMzIsMjhIMzZWMzJIMzJ6TTQwLDI4SDQ0VjMySDQwek03MiwyOEg3NlYzMkg3MnpNNzYsMjhIODBWMzJINzZ6TTgwLDI4SDg0VjMySDgwek04OCwyOEg5MlYzMkg4OHpNMTA0LDI4SDEwOFYzMkgxMDR6TTExMiwyOEgxMTZWMzJIMTEyek0xMTYsMjhIMTIwVjMySDExNnpNMTIwLDI4SDEyNFYzMkgxMjB6TTEyOCwyOEgxMzJWMzJIMTI4ek0xNiwzMkgyMFYzNkgxNnpNMjQsMzJIMjhWMzZIMjR6TTI4LDMySDMyVjM2SDI4ek0zMiwzMkgzNlYzNkgzMnpNNDAsMzJINDRWMzZINDB6TTUyLDMySDU2VjM2SDUyek02MCwzMkg2NFYzNkg2MHpNNjQsMzJINjhWMzZINjR6TTY4LDMySDcyVjM2SDY4ek03MiwzMkg3NlYzNkg3MnpNNzYsMzJIODBWMzZINzZ6TTgwLDMySDg0VjM2SDgwek04NCwzMkg4OFYzNkg4NHpNODgsMzJIOTJWMzZIODh6TTk2LDMySDEwMFYzNkg5NnpNMTA0LDMySDEwOFYzNkgxMDR6TTExMiwzMkgxMTZWMzZIMTEyek0xMTYsMzJIMTIwVjM2SDExNnpNMTIwLDMySDEyNFYzNkgxMjB6TTEyOCwzMkgxMzJWMzZIMTI4ek0xNiwzNkgyMFY0MEgxNnpNNDAsMzZINDRWNDBINDB6TTQ4LDM2SDUyVjQwSDQ4ek01MiwzNkg1NlY0MEg1MnpNNjQsMzZINjhWNDBINjR6TTcyLDM2SDc2VjQwSDcyek03NiwzNkg4MFY0MEg3NnpNODAsMzZIODRWNDBIODB6TTg0LDM2SDg4VjQwSDg0ek04OCwzNkg5MlY0MEg4OHpNOTIsMzZIOTZWNDBIOTJ6TTk2LDM2SDEwMFY0MEg5NnpNMTA0LDM2SDEwOFY0MEgxMDR6TTEyOCwzNkgxMzJWNDBIMTI4ek0xNiw0MEgyMFY0NEgxNnpNMjAsNDBIMjRWNDRIMjB6TTI0LDQwSDI4VjQ0SDI0ek0yOCw0MEgzMlY0NEgyOHpNMzIsNDBIMzZWNDRIMzJ6TTM2LDQwSDQwVjQ0SDM2ek00MCw0MEg0NFY0NEg0MHpNNDgsNDBINTJWNDRINDh6TTU2LDQwSDYwVjQ0SDU2ek02NCw0MEg2OFY0NEg2NHpNNzIsNDBINzZWNDRINzJ6TTgwLDQwSDg0VjQ0SDgwek04OCw0MEg5MlY0NEg4OHpNOTYsNDBIMTAwVjQ0SDk2ek0xMDQsNDBIMTA4VjQ0SDEwNHpNMTA4LDQwSDExMlY0NEgxMDh6TTExMiw0MEgxMTZWNDRIMTEyek0xMTYsNDBIMTIwVjQ0SDExNnpNMTIwLDQwSDEyNFY0NEgxMjB6TTEyNCw0MEgxMjhWNDRIMTI0ek0xMjgsNDBIMTMyVjQ0SDEyOHpNNTIsNDRINTZWNDhINTJ6TTU2LDQ0SDYwVjQ4SDU2ek02MCw0NEg2NFY0OEg2MHpNNzIsNDRINzZWNDhINzJ6TTgwLDQ0SDg0VjQ4SDgwek04NCw0NEg4OFY0OEg4NHpNODgsNDRIOTJWNDhIODh6TTkyLDQ0SDk2VjQ4SDkyek0xNiw0OEgyMFY1MkgxNnpNMjgsNDhIMzJWNTJIMjh6TTM2LDQ4SDQwVjUySDM2ek00MCw0OEg0NFY1Mkg0MHpNNDgsNDhINTJWNTJINDh6TTYwLDQ4SDY0VjUySDYwek02OCw0OEg3MlY1Mkg2OHpNNzIsNDhINzZWNTJINzJ6TTgwLDQ4SDg0VjUySDgwek04OCw0OEg5MlY1Mkg4OHpNMTAwLDQ4SDEwNFY1MkgxMDB6TTEwOCw0OEgxMTJWNTJIMTA4ek0yNCw1MkgyOFY1NkgyNHpNMjgsNTJIMzJWNTZIMjh6TTMyLDUySDM2VjU2SDMyek00NCw1Mkg0OFY1Nkg0NHpNNDgsNTJINTJWNTZINDh6TTU2LDUySDYwVjU2SDU2ek02NCw1Mkg2OFY1Nkg2NHpNOTYsNTJIMTAwVjU2SDk2ek0xMDAsNTJIMTA0VjU2SDEwMHpNMTA0LDUySDEwOFY1NkgxMDR6TTEwOCw1MkgxMTJWNTZIMTA4ek0xMTYsNTJIMTIwVjU2SDExNnpNMTI4LDUySDEzMlY1NkgxMjh6TTE2LDU2SDIwVjYwSDE2ek0yNCw1NkgyOFY2MEgyNHpNMjgsNTZIMzJWNjBIMjh6TTMyLDU2SDM2VjYwSDMyek00MCw1Nkg0NFY2MEg0MHpNNDQsNTZINDhWNjBINDR6TTQ4LDU2SDUyVjYwSDQ4ek01Miw1Nkg1NlY2MEg1MnpNNTYsNTZINjBWNjBINTZ6TTgwLDU2SDg0VjYwSDgwek04NCw1Nkg4OFY2MEg4NHpNOTIsNTZIOTZWNjBIOTJ6TTEwMCw1NkgxMDRWNjBIMTAwek0xMDQsNTZIMTA4VjYwSDEwNHpNMTA4LDU2SDExMlY2MEgxMDh6TTExNiw1NkgxMjBWNjBIMTE2ek0xMjAsNTZIMTI0VjYwSDEyMHpNMTI0LDU2SDEyOFY2MEgxMjR6TTI0LDYwSDI4VjY0SDI0ek0yOCw2MEgzMlY2NEgyOHpNNDQsNjBINDhWNjRINDR6TTQ4LDYwSDUyVjY0SDQ4ek01Niw2MEg2MFY2NEg1NnpNNjQsNjBINjhWNjRINjR6TTY4LDYwSDcyVjY0SDY4ek04MCw2MEg4NFY2NEg4MHpNODgsNjBIOTJWNjRIODh6TTkyLDYwSDk2VjY0SDkyek0xMDgsNjBIMTEyVjY0SDEwOHpNMTEyLDYwSDExNlY2NEgxMTJ6TTEyMCw2MEgxMjRWNjRIMTIwek0xMjQsNjBIMTI4VjY0SDEyNHpNMTYsNjRIMjBWNjhIMTZ6TTIwLDY0SDI0VjY4SDIwek0yOCw2NEgzMlY2OEgyOHpNNDAsNjRINDRWNjhINDB6TTQ0LDY0SDQ4VjY4SDQ0ek01Niw2NEg2MFY2OEg1NnpNNjgsNjRINzJWNjhINjh6TTc2LDY0SDgwVjY4SDc2ek04MCw2NEg4NFY2OEg4MHpNODQsNjRIODhWNjhIODR6TTEwMCw2NEgxMDRWNjhIMTAwek0xMDQsNjRIMTA4VjY4SDEwNHpNMTE2LDY0SDEyMFY2OEgxMTZ6TTEyNCw2NEgxMjhWNjhIMTI0ek0xMjgsNjRIMTMyVjY4SDEyOHpNMjQsNjhIMjhWNzJIMjR6TTI4LDY4SDMyVjcySDI4ek0zMiw2OEgzNlY3MkgzMnpNMzYsNjhINDBWNzJIMzZ6TTQ0LDY4SDQ4VjcySDQ0ek00OCw2OEg1MlY3Mkg0OHpNNTIsNjhINTZWNzJINTJ6TTYwLDY4SDY0VjcySDYwek02NCw2OEg2OFY3Mkg2NHpNNjgsNjhINzJWNzJINjh6TTgwLDY4SDg0VjcySDgwek04NCw2OEg4OFY3Mkg4NHpNODgsNjhIOTJWNzJIODh6TTkyLDY4SDk2VjcySDkyek05Niw2OEgxMDBWNzJIOTZ6TTE2LDcySDIwVjc2SDE2ek0yMCw3MkgyNFY3NkgyMHpNMjQsNzJIMjhWNzZIMjR6TTM2LDcySDQwVjc2SDM2ek00MCw3Mkg0NFY3Nkg0MHpNNDQsNzJINDhWNzZINDR6TTQ4LDcySDUyVjc2SDQ4ek01Niw3Mkg2MFY3Nkg1NnpNNjAsNzJINjRWNzZINjB6TTY4LDcySDcyVjc2SDY4ek03Miw3Mkg3NlY3Nkg3MnpNODQsNzJIODhWNzZIODR6TTg4LDcySDkyVjc2SDg4ek0xMTYsNzJIMTIwVjc2SDExNnpNMTIwLDcySDEyNFY3NkgxMjB6TTEyNCw3MkgxMjhWNzZIMTI0ek0xMjgsNzJIMTMyVjc2SDEyOHpNMjAsNzZIMjRWODBIMjB6TTI0LDc2SDI4VjgwSDI0ek0zMiw3NkgzNlY4MEgzMnpNNDQsNzZINDhWODBINDR6TTQ4LDc2SDUyVjgwSDQ4ek01Niw3Nkg2MFY4MEg1NnpNNjQsNzZINjhWODBINjR6TTY4LDc2SDcyVjgwSDY4ek03Niw3Nkg4MFY4MEg3NnpNODAsNzZIODRWODBIODB6TTg0LDc2SDg4VjgwSDg0ek05Miw3Nkg5NlY4MEg5MnpNMTAwLDc2SDEwNFY4MEgxMDB6TTEwOCw3NkgxMTJWODBIMTA4ek0xMTYsNzZIMTIwVjgwSDExNnpNMTI0LDc2SDEyOFY4MEgxMjR6TTE2LDgwSDIwVjg0SDE2ek0yOCw4MEgzMlY4NEgyOHpNMzIsODBIMzZWODRIMzJ6TTQwLDgwSDQ0Vjg0SDQwek00OCw4MEg1MlY4NEg0OHpNNTYsODBINjBWODRINTZ6TTg0LDgwSDg4Vjg0SDg0ek05Niw4MEgxMDBWODRIOTZ6TTEwOCw4MEgxMTJWODRIMTA4ek0xMjQsODBIMTI4Vjg0SDEyNHpNMjAsODRIMjRWODhIMjB6TTY0LDg0SDY4Vjg4SDY0ek02OCw4NEg3MlY4OEg2OHpNNzIsODRINzZWODhINzJ6TTgwLDg0SDg0Vjg4SDgwek04OCw4NEg5MlY4OEg4OHpNMTAwLDg0SDEwNFY4OEgxMDB6TTEwNCw4NEgxMDhWODhIMTA0ek0xMDgsODRIMTEyVjg4SDEwOHpNMTE2LDg0SDEyMFY4OEgxMTZ6TTEyOCw4NEgxMzJWODhIMTI4ek0xNiw4OEgyMFY5MkgxNnpNMzIsODhIMzZWOTJIMzJ6TTM2LDg4SDQwVjkySDM2ek00MCw4OEg0NFY5Mkg0MHpNNTYsODhINjBWOTJINTZ6TTgwLDg4SDg0VjkySDgwek04NCw4OEg4OFY5Mkg4NHpNODgsODhIOTJWOTJIODh6TTk2LDg4SDEwMFY5Mkg5NnpNMTAwLDg4SDEwNFY5MkgxMDB6TTEwOCw4OEgxMTJWOTJIMTA4ek0xMTIsODhIMTE2VjkySDExMnpNMTI0LDg4SDEyOFY5MkgxMjR6TTEyOCw4OEgxMzJWOTJIMTI4ek0yNCw5MkgyOFY5NkgyNHpNMzIsOTJIMzZWOTZIMzJ6TTQ4LDkySDUyVjk2SDQ4ek01Niw5Mkg2MFY5Nkg1NnpNNjAsOTJINjRWOTZINjB6TTgwLDkySDg0Vjk2SDgwek04NCw5Mkg4OFY5Nkg4NHpNOTYsOTJIMTAwVjk2SDk2ek0xMDAsOTJIMTA0Vjk2SDEwMHpNMTA4LDkySDExMlY5NkgxMDh6TTExMiw5MkgxMTZWOTZIMTEyek0xMjQsOTJIMTI4Vjk2SDEyNHpNMTI4LDkySDEzMlY5NkgxMjh6TTE2LDk2SDIwVjEwMEgxNnpNMjQsOTZIMjhWMTAwSDI0ek0yOCw5NkgzMlYxMDBIMjh6TTMyLDk2SDM2VjEwMEgzMnpNMzYsOTZINDBWMTAwSDM2ek00MCw5Nkg0NFYxMDBINDB6TTQ0LDk2SDQ4VjEwMEg0NHpNNDgsOTZINTJWMTAwSDQ4ek01Niw5Nkg2MFYxMDBINTZ6TTY0LDk2SDY4VjEwMEg2NHpNNjgsOTZINzJWMTAwSDY4ek03Miw5Nkg3NlYxMDBINzJ6TTk2LDk2SDEwMFYxMDBIOTZ6TTEwMCw5NkgxMDRWMTAwSDEwMHpNMTA0LDk2SDEwOFYxMDBIMTA0ek0xMDgsOTZIMTEyVjEwMEgxMDh6TTExMiw5NkgxMTZWMTAwSDExMnpNMTIwLDk2SDEyNFYxMDBIMTIwek00OCwxMDBINTJWMTA0SDQ4ek02NCwxMDBINjhWMTA0SDY0ek02OCwxMDBINzJWMTA0SDY4ek03MiwxMDBINzZWMTA0SDcyek04MCwxMDBIODRWMTA0SDgwek05NiwxMDBIMTAwVjEwNEg5NnpNMTEyLDEwMEgxMTZWMTA0SDExMnpNMTIwLDEwMEgxMjRWMTA0SDEyMHpNMTI0LDEwMEgxMjhWMTA0SDEyNHpNMTI4LDEwMEgxMzJWMTA0SDEyOHpNMTYsMTA0SDIwVjEwOEgxNnpNMjAsMTA0SDI0VjEwOEgyMHpNMjQsMTA0SDI4VjEwOEgyNHpNMjgsMTA0SDMyVjEwOEgyOHpNMzIsMTA0SDM2VjEwOEgzMnpNMzYsMTA0SDQwVjEwOEgzNnpNNDAsMTA0SDQ0VjEwOEg0MHpNNTIsMTA0SDU2VjEwOEg1MnpNNjAsMTA0SDY0VjEwOEg2MHpNNzIsMTA0SDc2VjEwOEg3MnpNODAsMTA0SDg0VjEwOEg4MHpNODQsMTA0SDg4VjEwOEg4NHpNOTYsMTA0SDEwMFYxMDhIOTZ6TTEwNCwxMDRIMTA4VjEwOEgxMDR6TTExMiwxMDRIMTE2VjEwOEgxMTJ6TTEyNCwxMDRIMTI4VjEwOEgxMjR6TTE2LDEwOEgyMFYxMTJIMTZ6TTQwLDEwOEg0NFYxMTJINDB6TTQ4LDEwOEg1MlYxMTJINDh6TTUyLDEwOEg1NlYxMTJINTJ6TTU2LDEwOEg2MFYxMTJINTZ6TTY4LDEwOEg3MlYxMTJINjh6TTc2LDEwOEg4MFYxMTJINzZ6TTgwLDEwOEg4NFYxMTJIODB6TTg4LDEwOEg5MlYxMTJIODh6TTk2LDEwOEgxMDBWMTEySDk2ek0xMTIsMTA4SDExNlYxMTJIMTEyek0xMTYsMTA4SDEyMFYxMTJIMTE2ek0xMjAsMTA4SDEyNFYxMTJIMTIwek0xMjQsMTA4SDEyOFYxMTJIMTI0ek0xMjgsMTA4SDEzMlYxMTJIMTI4ek0xNiwxMTJIMjBWMTE2SDE2ek0yNCwxMTJIMjhWMTE2SDI0ek0yOCwxMTJIMzJWMTE2SDI4ek0zMiwxMTJIMzZWMTE2SDMyek00MCwxMTJINDRWMTE2SDQwek01NiwxMTJINjBWMTE2SDU2ek02MCwxMTJINjRWMTE2SDYwek03MiwxMTJINzZWMTE2SDcyek04MCwxMTJIODRWMTE2SDgwek04NCwxMTJIODhWMTE2SDg0ek05NiwxMTJIMTAwVjExNkg5NnpNMTAwLDExMkgxMDRWMTE2SDEwMHpNMTA0LDExMkgxMDhWMTE2SDEwNHpNMTA4LDExMkgxMTJWMTE2SDEwOHpNMTEyLDExMkgxMTZWMTE2SDExMnpNMTYsMTE2SDIwVjEyMEgxNnpNMjQsMTE2SDI4VjEyMEgyNHpNMjgsMTE2SDMyVjEyMEgyOHpNMzIsMTE2SDM2VjEyMEgzMnpNNDAsMTE2SDQ0VjEyMEg0MHpNNDgsMTE2SDUyVjEyMEg0OHpNNTIsMTE2SDU2VjEyMEg1MnpNNTYsMTE2SDYwVjEyMEg1NnpNNjgsMTE2SDcyVjEyMEg2OHpNODQsMTE2SDg4VjEyMEg4NHpNODgsMTE2SDkyVjEyMEg4OHpNOTIsMTE2SDk2VjEyMEg5MnpNMTA0LDExNkgxMDhWMTIwSDEwNHpNMTA4LDExNkgxMTJWMTIwSDEwOHpNMTEyLDExNkgxMTZWMTIwSDExMnpNMTE2LDExNkgxMjBWMTIwSDExNnpNMTIwLDExNkgxMjRWMTIwSDEyMHpNMTI0LDExNkgxMjhWMTIwSDEyNHpNMTYsMTIwSDIwVjEyNEgxNnpNMjQsMTIwSDI4VjEyNEgyNHpNMjgsMTIwSDMyVjEyNEgyOHpNMzIsMTIwSDM2VjEyNEgzMnpNNDAsMTIwSDQ0VjEyNEg0MHpNNTIsMTIwSDU2VjEyNEg1MnpNNzIsMTIwSDc2VjEyNEg3MnpNODAsMTIwSDg0VjEyNEg4MHpNODgsMTIwSDkyVjEyNEg4OHpNOTYsMTIwSDEwMFYxMjRIOTZ6TTExMiwxMjBIMTE2VjEyNEgxMTJ6TTExNiwxMjBIMTIwVjEyNEgxMTZ6TTEyMCwxMjBIMTI0VjEyNEgxMjB6TTEyOCwxMjBIMTMyVjEyNEgxMjh6TTE2LDEyNEgyMFYxMjhIMTZ6TTQwLDEyNEg0NFYxMjhINDB6TTU2LDEyNEg2MFYxMjhINTZ6TTcyLDEyNEg3NlYxMjhINzJ6TTc2LDEyNEg4MFYxMjhINzZ6TTg0LDEyNEg4OFYxMjhIODR6TTg4LDEyNEg5MlYxMjhIODh6TTkyLDEyNEg5NlYxMjhIOTJ6TTk2LDEyNEgxMDBWMTI4SDk2ek0xMTIsMTI0SDExNlYxMjhIMTEyek0xMjQsMTI0SDEyOFYxMjhIMTI0ek0xNiwxMjhIMjBWMTMySDE2ek0yMCwxMjhIMjRWMTMySDIwek0yNCwxMjhIMjhWMTMySDI0ek0yOCwxMjhIMzJWMTMySDI4ek0zMiwxMjhIMzZWMTMySDMyek0zNiwxMjhINDBWMTMySDM2ek00MCwxMjhINDRWMTMySDQwek00OCwxMjhINTJWMTMySDQ4ek01MiwxMjhINTZWMTMySDUyek04MCwxMjhIODRWMTMySDgwek04NCwxMjhIODhWMTMySDg0ek05NiwxMjhIMTAwVjEzMkg5NnpNMTAwLDEyOEgxMDRWMTMySDEwMHpNMTA0LDEyOEgxMDhWMTMySDEwNHpNMTEyLDEyOEgxMTZWMTMySDExMnpNMTE2LDEyOEgxMjBWMTMySDExNnpNMTI0LDEyOEgxMjhWMTMySDEyNHoiIGlkPSJxci1wYXRoIiBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0ibm9uemVybyIgc3Ryb2tlPSJub25lIi8+PC9zdmc+" alt="QR-код протокола паузы" width="100" height="100" />
+            </a>
+            <div>
+              <strong>Протокол паузы на телефоне</strong>
+              <p>Наведите камеру на QR-код или откройте ссылку.</p>
+              <a class="qr-url" href="https://ciso-x.github.io/prospere/#seconds">ciso-x.github.io/prospere</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-blue no-print" style="margin-top:18px; font-size:12.5px;">
+        <strong>Совет к печати:</strong> нажмите «Распечатать / Сохранить в PDF» и выберите альбомную ориентацию A4 — обе стороны карточки (105 × 148 мм) автоматически перестроятся в контрастный чёрно-белый макет без лишнего интерфейса.
+      </div>
+    </section>
+  </main>
+
+  <dialog id="qr-dialog" aria-labelledby="share-title">
+    <form method="dialog"><button class="modal-close" aria-label="Закрыть">×</button></form>
+    <h2 id="share-title">Пауза на телефоне</h2>
+    <a class="qr-destination" href="https://ciso-x.github.io/prospere/#seconds"><img class="qr-large" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMTQ4bW0iIGhlaWdodD0iMTQ4bW0iIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE0OCAxNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgZmlsbD0id2hpdGUiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48cGF0aCBkPSJNMTYsMTZIMjBWMjBIMTZ6TTIwLDE2SDI0VjIwSDIwek0yNCwxNkgyOFYyMEgyNHpNMjgsMTZIMzJWMjBIMjh6TTMyLDE2SDM2VjIwSDMyek0zNiwxNkg0MFYyMEgzNnpNNDAsMTZINDRWMjBINDB6TTUyLDE2SDU2VjIwSDUyek01NiwxNkg2MFYyMEg1NnpNNjAsMTZINjRWMjBINjB6TTY0LDE2SDY4VjIwSDY0ek03MiwxNkg3NlYyMEg3MnpNNzYsMTZIODBWMjBINzZ6TTg0LDE2SDg4VjIwSDg0ek04OCwxNkg5MlYyMEg4OHpNOTIsMTZIOTZWMjBIOTJ6TTEwNCwxNkgxMDhWMjBIMTA0ek0xMDgsMTZIMTEyVjIwSDEwOHpNMTEyLDE2SDExNlYyMEgxMTJ6TTExNiwxNkgxMjBWMjBIMTE2ek0xMjAsMTZIMTI0VjIwSDEyMHpNMTI0LDE2SDEyOFYyMEgxMjR6TTEyOCwxNkgxMzJWMjBIMTI4ek0xNiwyMEgyMFYyNEgxNnpNNDAsMjBINDRWMjRINDB6TTUyLDIwSDU2VjI0SDUyek01NiwyMEg2MFYyNEg1NnpNNjAsMjBINjRWMjRINjB6TTY0LDIwSDY4VjI0SDY0ek03MiwyMEg3NlYyNEg3MnpNNzYsMjBIODBWMjRINzZ6TTg0LDIwSDg4VjI0SDg0ek0xMDQsMjBIMTA4VjI0SDEwNHpNMTI4LDIwSDEzMlYyNEgxMjh6TTE2LDI0SDIwVjI4SDE2ek0yNCwyNEgyOFYyOEgyNHpNMjgsMjRIMzJWMjhIMjh6TTMyLDI0SDM2VjI4SDMyek00MCwyNEg0NFYyOEg0MHpNNTIsMjRINTZWMjhINTJ6TTYwLDI0SDY0VjI4SDYwek02NCwyNEg2OFYyOEg2NHpNNzIsMjRINzZWMjhINzJ6TTc2LDI0SDgwVjI4SDc2ek04MCwyNEg4NFYyOEg4MHpNODQsMjRIODhWMjhIODR6TTkyLDI0SDk2VjI4SDkyek05NiwyNEgxMDBWMjhIOTZ6TTEwNCwyNEgxMDhWMjhIMTA0ek0xMTIsMjRIMTE2VjI4SDExMnpNMTE2LDI0SDEyMFYyOEgxMTZ6TTEyMCwyNEgxMjRWMjhIMTIwek0xMjgsMjRIMTMyVjI4SDEyOHpNMTYsMjhIMjBWMzJIMTZ6TTI0LDI4SDI4VjMySDI0ek0yOCwyOEgzMlYzMkgyOHpNMzIsMjhIMzZWMzJIMzJ6TTQwLDI4SDQ0VjMySDQwek03MiwyOEg3NlYzMkg3MnpNNzYsMjhIODBWMzJINzZ6TTgwLDI4SDg0VjMySDgwek04OCwyOEg5MlYzMkg4OHpNMTA0LDI4SDEwOFYzMkgxMDR6TTExMiwyOEgxMTZWMzJIMTEyek0xMTYsMjhIMTIwVjMySDExNnpNMTIwLDI4SDEyNFYzMkgxMjB6TTEyOCwyOEgxMzJWMzJIMTI4ek0xNiwzMkgyMFYzNkgxNnpNMjQsMzJIMjhWMzZIMjR6TTI4LDMySDMyVjM2SDI4ek0zMiwzMkgzNlYzNkgzMnpNNDAsMzJINDRWMzZINDB6TTUyLDMySDU2VjM2SDUyek02MCwzMkg2NFYzNkg2MHpNNjQsMzJINjhWMzZINjR6TTY4LDMySDcyVjM2SDY4ek03MiwzMkg3NlYzNkg3MnpNNzYsMzJIODBWMzZINzZ6TTgwLDMySDg0VjM2SDgwek04NCwzMkg4OFYzNkg4NHpNODgsMzJIOTJWMzZIODh6TTk2LDMySDEwMFYzNkg5NnpNMTA0LDMySDEwOFYzNkgxMDR6TTExMiwzMkgxMTZWMzZIMTEyek0xMTYsMzJIMTIwVjM2SDExNnpNMTIwLDMySDEyNFYzNkgxMjB6TTEyOCwzMkgxMzJWMzZIMTI4ek0xNiwzNkgyMFY0MEgxNnpNNDAsMzZINDRWNDBINDB6TTQ4LDM2SDUyVjQwSDQ4ek01MiwzNkg1NlY0MEg1MnpNNjQsMzZINjhWNDBINjR6TTcyLDM2SDc2VjQwSDcyek03NiwzNkg4MFY0MEg3NnpNODAsMzZIODRWNDBIODB6TTg0LDM2SDg4VjQwSDg0ek04OCwzNkg5MlY0MEg4OHpNOTIsMzZIOTZWNDBIOTJ6TTk2LDM2SDEwMFY0MEg5NnpNMTA0LDM2SDEwOFY0MEgxMDR6TTEyOCwzNkgxMzJWNDBIMTI4ek0xNiw0MEgyMFY0NEgxNnpNMjAsNDBIMjRWNDRIMjB6TTI0LDQwSDI4VjQ0SDI0ek0yOCw0MEgzMlY0NEgyOHpNMzIsNDBIMzZWNDRIMzJ6TTM2LDQwSDQwVjQ0SDM2ek00MCw0MEg0NFY0NEg0MHpNNDgsNDBINTJWNDRINDh6TTU2LDQwSDYwVjQ0SDU2ek02NCw0MEg2OFY0NEg2NHpNNzIsNDBINzZWNDRINzJ6TTgwLDQwSDg0VjQ0SDgwek04OCw0MEg5MlY0NEg4OHpNOTYsNDBIMTAwVjQ0SDk2ek0xMDQsNDBIMTA4VjQ0SDEwNHpNMTA4LDQwSDExMlY0NEgxMDh6TTExMiw0MEgxMTZWNDRIMTEyek0xMTYsNDBIMTIwVjQ0SDExNnpNMTIwLDQwSDEyNFY0NEgxMjB6TTEyNCw0MEgxMjhWNDRIMTI0ek0xMjgsNDBIMTMyVjQ0SDEyOHpNNTIsNDRINTZWNDhINTJ6TTU2LDQ0SDYwVjQ4SDU2ek02MCw0NEg2NFY0OEg2MHpNNzIsNDRINzZWNDhINzJ6TTgwLDQ0SDg0VjQ4SDgwek04NCw0NEg4OFY0OEg4NHpNODgsNDRIOTJWNDhIODh6TTkyLDQ0SDk2VjQ4SDkyek0xNiw0OEgyMFY1MkgxNnpNMjgsNDhIMzJWNTJIMjh6TTM2LDQ4SDQwVjUySDM2ek00MCw0OEg0NFY1Mkg0MHpNNDgsNDhINTJWNTJINDh6TTYwLDQ4SDY0VjUySDYwek02OCw0OEg3MlY1Mkg2OHpNNzIsNDhINzZWNTJINzJ6TTgwLDQ4SDg0VjUySDgwek04OCw0OEg5MlY1Mkg4OHpNMTAwLDQ4SDEwNFY1MkgxMDB6TTEwOCw0OEgxMTJWNTJIMTA4ek0yNCw1MkgyOFY1NkgyNHpNMjgsNTJIMzJWNTZIMjh6TTMyLDUySDM2VjU2SDMyek00NCw1Mkg0OFY1Nkg0NHpNNDgsNTJINTJWNTZINDh6TTU2LDUySDYwVjU2SDU2ek02NCw1Mkg2OFY1Nkg2NHpNOTYsNTJIMTAwVjU2SDk2ek0xMDAsNTJIMTA0VjU2SDEwMHpNMTA0LDUySDEwOFY1NkgxMDR6TTEwOCw1MkgxMTJWNTZIMTA4ek0xMTYsNTJIMTIwVjU2SDExNnpNMTI4LDUySDEzMlY1NkgxMjh6TTE2LDU2SDIwVjYwSDE2ek0yNCw1NkgyOFY2MEgyNHpNMjgsNTZIMzJWNjBIMjh6TTMyLDU2SDM2VjYwSDMyek00MCw1Nkg0NFY2MEg0MHpNNDQsNTZINDhWNjBINDR6TTQ4LDU2SDUyVjYwSDQ4ek01Miw1Nkg1NlY2MEg1MnpNNTYsNTZINjBWNjBINTZ6TTgwLDU2SDg0VjYwSDgwek04NCw1Nkg4OFY2MEg4NHpNOTIsNTZIOTZWNjBIOTJ6TTEwMCw1NkgxMDRWNjBIMTAwek0xMDQsNTZIMTA4VjYwSDEwNHpNMTA4LDU2SDExMlY2MEgxMDh6TTExNiw1NkgxMjBWNjBIMTE2ek0xMjAsNTZIMTI0VjYwSDEyMHpNMTI0LDU2SDEyOFY2MEgxMjR6TTI0LDYwSDI4VjY0SDI0ek0yOCw2MEgzMlY2NEgyOHpNNDQsNjBINDhWNjRINDR6TTQ4LDYwSDUyVjY0SDQ4ek01Niw2MEg2MFY2NEg1NnpNNjQsNjBINjhWNjRINjR6TTY4LDYwSDcyVjY0SDY4ek04MCw2MEg4NFY2NEg4MHpNODgsNjBIOTJWNjRIODh6TTkyLDYwSDk2VjY0SDkyek0xMDgsNjBIMTEyVjY0SDEwOHpNMTEyLDYwSDExNlY2NEgxMTJ6TTEyMCw2MEgxMjRWNjRIMTIwek0xMjQsNjBIMTI4VjY0SDEyNHpNMTYsNjRIMjBWNjhIMTZ6TTIwLDY0SDI0VjY4SDIwek0yOCw2NEgzMlY2OEgyOHpNNDAsNjRINDRWNjhINDB6TTQ0LDY0SDQ4VjY4SDQ0ek01Niw2NEg2MFY2OEg1NnpNNjgsNjRINzJWNjhINjh6TTc2LDY0SDgwVjY4SDc2ek04MCw2NEg4NFY2OEg4MHpNODQsNjRIODhWNjhIODR6TTEwMCw2NEgxMDRWNjhIMTAwek0xMDQsNjRIMTA4VjY4SDEwNHpNMTE2LDY0SDEyMFY2OEgxMTZ6TTEyNCw2NEgxMjhWNjhIMTI0ek0xMjgsNjRIMTMyVjY4SDEyOHpNMjQsNjhIMjhWNzJIMjR6TTI4LDY4SDMyVjcySDI4ek0zMiw2OEgzNlY3MkgzMnpNMzYsNjhINDBWNzJIMzZ6TTQ0LDY4SDQ4VjcySDQ0ek00OCw2OEg1MlY3Mkg0OHpNNTIsNjhINTZWNzJINTJ6TTYwLDY4SDY0VjcySDYwek02NCw2OEg2OFY3Mkg2NHpNNjgsNjhINzJWNzJINjh6TTgwLDY4SDg0VjcySDgwek04NCw2OEg4OFY3Mkg4NHpNODgsNjhIOTJWNzJIODh6TTkyLDY4SDk2VjcySDkyek05Niw2OEgxMDBWNzJIOTZ6TTE2LDcySDIwVjc2SDE2ek0yMCw3MkgyNFY3NkgyMHpNMjQsNzJIMjhWNzZIMjR6TTM2LDcySDQwVjc2SDM2ek00MCw3Mkg0NFY3Nkg0MHpNNDQsNzJINDhWNzZINDR6TTQ4LDcySDUyVjc2SDQ4ek01Niw3Mkg2MFY3Nkg1NnpNNjAsNzJINjRWNzZINjB6TTY4LDcySDcyVjc2SDY4ek03Miw3Mkg3NlY3Nkg3MnpNODQsNzJIODhWNzZIODR6TTg4LDcySDkyVjc2SDg4ek0xMTYsNzJIMTIwVjc2SDExNnpNMTIwLDcySDEyNFY3NkgxMjB6TTEyNCw3MkgxMjhWNzZIMTI0ek0xMjgsNzJIMTMyVjc2SDEyOHpNMjAsNzZIMjRWODBIMjB6TTI0LDc2SDI4VjgwSDI0ek0zMiw3NkgzNlY4MEgzMnpNNDQsNzZINDhWODBINDR6TTQ4LDc2SDUyVjgwSDQ4ek01Niw3Nkg2MFY4MEg1NnpNNjQsNzZINjhWODBINjR6TTY4LDc2SDcyVjgwSDY4ek03Niw3Nkg4MFY4MEg3NnpNODAsNzZIODRWODBIODB6TTg0LDc2SDg4VjgwSDg0ek05Miw3Nkg5NlY4MEg5MnpNMTAwLDc2SDEwNFY4MEgxMDB6TTEwOCw3NkgxMTJWODBIMTA4ek0xMTYsNzZIMTIwVjgwSDExNnpNMTI0LDc2SDEyOFY4MEgxMjR6TTE2LDgwSDIwVjg0SDE2ek0yOCw4MEgzMlY4NEgyOHpNMzIsODBIMzZWODRIMzJ6TTQwLDgwSDQ0Vjg0SDQwek00OCw4MEg1MlY4NEg0OHpNNTYsODBINjBWODRINTZ6TTg0LDgwSDg4Vjg0SDg0ek05Niw4MEgxMDBWODRIOTZ6TTEwOCw4MEgxMTJWODRIMTA4ek0xMjQsODBIMTI4Vjg0SDEyNHpNMjAsODRIMjRWODhIMjB6TTY0LDg0SDY4Vjg4SDY0ek02OCw4NEg3MlY4OEg2OHpNNzIsODRINzZWODhINzJ6TTgwLDg0SDg0Vjg4SDgwek04OCw4NEg5MlY4OEg4OHpNMTAwLDg0SDEwNFY4OEgxMDB6TTEwNCw4NEgxMDhWODhIMTA0ek0xMDgsODRIMTEyVjg4SDEwOHpNMTE2LDg0SDEyMFY4OEgxMTZ6TTEyOCw4NEgxMzJWODhIMTI4ek0xNiw4OEgyMFY5MkgxNnpNMzIsODhIMzZWOTJIMzJ6TTM2LDg4SDQwVjkySDM2ek00MCw4OEg0NFY5Mkg0MHpNNTYsODhINjBWOTJINTZ6TTgwLDg4SDg0VjkySDgwek04NCw4OEg4OFY5Mkg4NHpNODgsODhIOTJWOTJIODh6TTk2LDg4SDEwMFY5Mkg5NnpNMTAwLDg4SDEwNFY5MkgxMDB6TTEwOCw4OEgxMTJWOTJIMTA4ek0xMTIsODhIMTE2VjkySDExMnpNMTI0LDg4SDEyOFY5MkgxMjR6TTEyOCw4OEgxMzJWOTJIMTI4ek0yNCw5MkgyOFY5NkgyNHpNMzIsOTJIMzZWOTZIMzJ6TTQ4LDkySDUyVjk2SDQ4ek01Niw5Mkg2MFY5Nkg1NnpNNjAsOTJINjRWOTZINjB6TTgwLDkySDg0Vjk2SDgwek04NCw5Mkg4OFY5Nkg4NHpNOTYsOTJIMTAwVjk2SDk2ek0xMDAsOTJIMTA0Vjk2SDEwMHpNMTA4LDkySDExMlY5NkgxMDh6TTExMiw5MkgxMTZWOTZIMTEyek0xMjQsOTJIMTI4Vjk2SDEyNHpNMTI4LDkySDEzMlY5NkgxMjh6TTE2LDk2SDIwVjEwMEgxNnpNMjQsOTZIMjhWMTAwSDI0ek0yOCw5NkgzMlYxMDBIMjh6TTMyLDk2SDM2VjEwMEgzMnpNMzYsOTZINDBWMTAwSDM2ek00MCw5Nkg0NFYxMDBINDB6TTQ0LDk2SDQ4VjEwMEg0NHpNNDgsOTZINTJWMTAwSDQ4ek01Niw5Nkg2MFYxMDBINTZ6TTY0LDk2SDY4VjEwMEg2NHpNNjgsOTZINzJWMTAwSDY4ek03Miw5Nkg3NlYxMDBINzJ6TTk2LDk2SDEwMFYxMDBIOTZ6TTEwMCw5NkgxMDRWMTAwSDEwMHpNMTA0LDk2SDEwOFYxMDBIMTA0ek0xMDgsOTZIMTEyVjEwMEgxMDh6TTExMiw5NkgxMTZWMTAwSDExMnpNMTIwLDk2SDEyNFYxMDBIMTIwek00OCwxMDBINTJWMTA0SDQ4ek02NCwxMDBINjhWMTA0SDY0ek02OCwxMDBINzJWMTA0SDY4ek03MiwxMDBINzZWMTA0SDcyek04MCwxMDBIODRWMTA0SDgwek05NiwxMDBIMTAwVjEwNEg5NnpNMTEyLDEwMEgxMTZWMTA0SDExMnpNMTIwLDEwMEgxMjRWMTA0SDEyMHpNMTI0LDEwMEgxMjhWMTA0SDEyNHpNMTI4LDEwMEgxMzJWMTA0SDEyOHpNMTYsMTA0SDIwVjEwOEgxNnpNMjAsMTA0SDI0VjEwOEgyMHpNMjQsMTA0SDI4VjEwOEgyNHpNMjgsMTA0SDMyVjEwOEgyOHpNMzIsMTA0SDM2VjEwOEgzMnpNMzYsMTA0SDQwVjEwOEgzNnpNNDAsMTA0SDQ0VjEwOEg0MHpNNTIsMTA0SDU2VjEwOEg1MnpNNjAsMTA0SDY0VjEwOEg2MHpNNzIsMTA0SDc2VjEwOEg3MnpNODAsMTA0SDg0VjEwOEg4MHpNODQsMTA0SDg4VjEwOEg4NHpNOTYsMTA0SDEwMFYxMDhIOTZ6TTEwNCwxMDRIMTA4VjEwOEgxMDR6TTExMiwxMDRIMTE2VjEwOEgxMTJ6TTEyNCwxMDRIMTI4VjEwOEgxMjR6TTE2LDEwOEgyMFYxMTJIMTZ6TTQwLDEwOEg0NFYxMTJINDB6TTQ4LDEwOEg1MlYxMTJINDh6TTUyLDEwOEg1NlYxMTJINTJ6TTU2LDEwOEg2MFYxMTJINTZ6TTY4LDEwOEg3MlYxMTJINjh6TTc2LDEwOEg4MFYxMTJINzZ6TTgwLDEwOEg4NFYxMTJIODB6TTg4LDEwOEg5MlYxMTJIODh6TTk2LDEwOEgxMDBWMTEySDk2ek0xMTIsMTA4SDExNlYxMTJIMTEyek0xMTYsMTA4SDEyMFYxMTJIMTE2ek0xMjAsMTA4SDEyNFYxMTJIMTIwek0xMjQsMTA4SDEyOFYxMTJIMTI0ek0xMjgsMTA4SDEzMlYxMTJIMTI4ek0xNiwxMTJIMjBWMTE2SDE2ek0yNCwxMTJIMjhWMTE2SDI0ek0yOCwxMTJIMzJWMTE2SDI4ek0zMiwxMTJIMzZWMTE2SDMyek00MCwxMTJINDRWMTE2SDQwek01NiwxMTJINjBWMTE2SDU2ek02MCwxMTJINjRWMTE2SDYwek03MiwxMTJINzZWMTE2SDcyek04MCwxMTJIODRWMTE2SDgwek04NCwxMTJIODhWMTE2SDg0ek05NiwxMTJIMTAwVjExNkg5NnpNMTAwLDExMkgxMDRWMTE2SDEwMHpNMTA0LDExMkgxMDhWMTE2SDEwNHpNMTA4LDExMkgxMTJWMTE2SDEwOHpNMTEyLDExMkgxMTZWMTE2SDExMnpNMTYsMTE2SDIwVjEyMEgxNnpNMjQsMTE2SDI4VjEyMEgyNHpNMjgsMTE2SDMyVjEyMEgyOHpNMzIsMTE2SDM2VjEyMEgzMnpNNDAsMTE2SDQ0VjEyMEg0MHpNNDgsMTE2SDUyVjEyMEg0OHpNNTIsMTE2SDU2VjEyMEg1MnpNNTYsMTE2SDYwVjEyMEg1NnpNNjgsMTE2SDcyVjEyMEg2OHpNODQsMTE2SDg4VjEyMEg4NHpNODgsMTE2SDkyVjEyMEg4OHpNOTIsMTE2SDk2VjEyMEg5MnpNMTA0LDExNkgxMDhWMTIwSDEwNHpNMTA4LDExNkgxMTJWMTIwSDEwOHpNMTEyLDExNkgxMTZWMTIwSDExMnpNMTE2LDExNkgxMjBWMTIwSDExNnpNMTIwLDExNkgxMjRWMTIwSDEyMHpNMTI0LDExNkgxMjhWMTIwSDEyNHpNMTYsMTIwSDIwVjEyNEgxNnpNMjQsMTIwSDI4VjEyNEgyNHpNMjgsMTIwSDMyVjEyNEgyOHpNMzIsMTIwSDM2VjEyNEgzMnpNNDAsMTIwSDQ0VjEyNEg0MHpNNTIsMTIwSDU2VjEyNEg1MnpNNzIsMTIwSDc2VjEyNEg3MnpNODAsMTIwSDg0VjEyNEg4MHpNODgsMTIwSDkyVjEyNEg4OHpNOTYsMTIwSDEwMFYxMjRIOTZ6TTExMiwxMjBIMTE2VjEyNEgxMTJ6TTExNiwxMjBIMTIwVjEyNEgxMTZ6TTEyMCwxMjBIMTI0VjEyNEgxMjB6TTEyOCwxMjBIMTMyVjEyNEgxMjh6TTE2LDEyNEgyMFYxMjhIMTZ6TTQwLDEyNEg0NFYxMjhINDB6TTU2LDEyNEg2MFYxMjhINTZ6TTcyLDEyNEg3NlYxMjhINzJ6TTc2LDEyNEg4MFYxMjhINzZ6TTg0LDEyNEg4OFYxMjhIODR6TTg4LDEyNEg5MlYxMjhIODh6TTkyLDEyNEg5NlYxMjhIOTJ6TTk2LDEyNEgxMDBWMTI4SDk2ek0xMTIsMTI0SDExNlYxMjhIMTEyek0xMjQsMTI0SDEyOFYxMjhIMTI0ek0xNiwxMjhIMjBWMTMySDE2ek0yMCwxMjhIMjRWMTMySDIwek0yNCwxMjhIMjhWMTMySDI0ek0yOCwxMjhIMzJWMTMySDI4ek0zMiwxMjhIMzZWMTMySDMyek0zNiwxMjhINDBWMTMySDM2ek00MCwxMjhINDRWMTMySDQwek00OCwxMjhINTJWMTMySDQ4ek01MiwxMjhINTZWMTMySDUyek04MCwxMjhIODRWMTMySDgwek04NCwxMjhIODhWMTMySDg0ek05NiwxMjhIMTAwVjEzMkg5NnpNMTAwLDEyOEgxMDRWMTMySDEwMHpNMTA0LDEyOEgxMDhWMTMySDEwNHpNMTEyLDEyOEgxMTZWMTMySDExMnpNMTE2LDEyOEgxMjBWMTMySDExNnpNMTI0LDEyOEgxMjhWMTMySDEyNHoiIGlkPSJxci1wYXRoIiBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0ibm9uemVybyIgc3Ryb2tlPSJub25lIi8+PC9zdmc+" alt="QR-код для перехода к упражнению"></a>
+    <div class="work-actions"><a class="action" download="prospere-qr.png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABcgAAAXIAQAAAACmTBDWAAAKtUlEQVR4nO3d3a7qOBAF4XJp3v+VM9LcRCAnZHPOsCnDdwX5cay+XWr32IiSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSqn9mF8fj97bTh7fbG3d/LyxwZ1uq5lIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlS+Whhxnk1fzy54tuP/5at+ZSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJevloZw2dd6ZdYDu7m6Mo/Wufi1ec6mSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSRfPQC7aL+eUemW58ds2lSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSj43Dx2P+0P353Z/nIx2ay5VUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVV352/nlRJlVRJlVRJlSyah26nd2fn216IR8dzX1um5lIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIl6+Wh4+IK5+fgzjLSbbL81a+tUHOpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkqrxx8M8Z02iPO4U3T635lIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlS/WHjsfB5qwrdL97GICO05W/5+W+OamSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKlm0P3Tc/p1ln4cn4j74MD+NTJepuVRJlVRJlVT52xt42nfnrydVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVsnJ/6J3zyZ+z187DUx6/sVbNpUqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqWykO302uHJ+eeJ5mzAHS7fe1CULpCzaVKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRK1usP5SicPO/dPIxHZ02nY7LUXSj6PS/3jUiVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVEmVVMlnzA89b/S8MGz0zoU5owvWXKqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqqkSqr87Q087bvz15MqqZIqqZIqqZIqqZIqqZIqqZIqWSoPHT8JNs+Pz529u53v6Ogby9RcqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqmS9+aHj9tr402T07tp29Gv23Fo1lyqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkiqpkipZb37odvt3dvdCK+dhf+iYPDxbYMGaS5VUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZWsNz90PDfg82pD6IWH90e+5+W+B6mSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKn97A/9rf+h+bTe7+9+183yV03bRC2fyrlBzqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZL15odyNNZzd7WVc7fx13RrLlVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVVSJVXyGfNDx+las5mi5z2jh4teiFa7NZcqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqqZIqWbQ/dDt9efzkudkj29F6F5bv1lyqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqZL3+0HN73+cedp6P/zwMRcfkxmy9ZWouVVIlVVIlVVIlVVIlVVIlVVIlVf72Bp723fnrSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZVUSZUslYdyGkTOjs89nCR61+M5JitfaBL99oe+B6mSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKlkvD+VoGujs77iNLmeNo7Ngc9z+nX1jwZpLlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlSyahz6Zlt5ln3ehKI/P1d19z8t9I1IlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVVIlVfKReeh2cfzn+a/tNAr9npf7RqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqRKqqTqu/PXkyqpkiqpkipZNA/dHq9wnlrOJomOi588XDRec6mSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmSKqmS9fLQ8fjl2em3u1nf53Z77fDGtnLNpUqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqpEqqxoXk8T1JlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJlVRJ1XfnrydVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVVUiVV/vYGnvYvA668snBRwXQAAAAASUVORK5CYII=">Скачать QR в PNG</a>
+      <a class="qr-url" href="https://ciso-x.github.io/prospere/#seconds">Открыть упражнение</a></div>
+  </dialog>
+  <dialog id="example-dialog" aria-labelledby="example-title">
+    <form method="dialog"><button class="modal-close" aria-label="Закрыть">×</button></form>
+    <h2 id="example-title"></h2>
+    <h3>Что изменилось</h3><p id="example-loss"></p>
+    <h3>Что сохранилось</h3><p id="example-keep"></p>
+    <button class="action" onclick="addExample()">Добавить эти пункты в мои колонки</button>
+  </dialog>
+  <!-- Mobile Bottom Navigation -->
+  <nav class="nav-mobile" aria-label="Мобильная навигация">
+    <button class="nav-mob-btn active" data-tab="seconds" onclick="switchTab('seconds')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+      <span>Секунды</span>
+    </button>
+    <button class="nav-mob-btn" data-tab="months" onclick="switchTab('months')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>
+      <span>Месяцы</span>
+    </button>
+    <button class="nav-mob-btn" data-tab="years" onclick="switchTab('years')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18"/><circle cx="15" cy="9" r="3"/></svg>
+      <span>Годы</span>
+    </button>
+    <button class="nav-mob-btn" data-tab="case" onclick="switchTab('case')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Кейс</span>
+    </button>
+    <button class="nav-mob-btn" data-tab="a6" onclick="switchTab('a6')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="3" width="14" height="18" rx="2"/><path stroke-linecap="round" d="M9 8h6M9 12h6M9 16h4"/></svg>
+      <span>Карточка</span>
+    </button>
+  </nav>
+
+  <!-- Hidden Canvas for PNG Card Export -->
+  <canvas id="phrase-canvas" width="1200" height="630" style="display:none;"></canvas>
+
+  <script>
+    /* =====================================================================
+       DATA: EMOTIONS, ROLES, CASE STUDY & 4 RESPONDENTS
+    ===================================================================== */
+    const TIMELINE_POINTS = [
+      { year: 'Детство', short: 'Семья', title: 'Урок труда и воспоминания о страхе',
+        mask: 'В мемуарах и интервью Смит связывает детский страх с желанием побеждать и смешить людей.',
+        fact: 'О строительстве стены в источниках расходятся возраст и длительность работ. Книга и интервью передают объяснение самого Смита. [1, 2, 6]' },
+      { year: '1989–1990', short: 'Музыка и ТВ', title: 'От рэп-дуэта к телевидению',
+        mask: 'Смит вспоминает налоговые проблемы и говорит, что для роли в сериале ему не понадобилось прослушивание.',
+        fact: 'Лори Опенден из NBC вспоминает, что читала с ним сцену. Оба рассказа сходятся в роли Куинси Джонса. [1, 9, 67]' },
+      { year: '2013–2015', short: 'Кино и семья', title: '«После нашей эры»',
+        mask: 'Смит говорил, что особенно переживал неудачу фильма, поскольку сам вовлёк в проект сына.',
+        fact: 'В совместной беседе Джейден говорил о свободе, которую отец давал детям. Интервью вышло до проката. [11, 15, 79]' },
+      { year: '2016–2021', short: 'Утрата и мемуары', title: 'Как Смит менял рассказ о семье',
+        mask: 'Смит говорит, что после смерти отца смог написать о насилии. По его словам, он изменил рукопись после разговора с матерью.',
+        fact: 'Смерть отца в ноябре 2016 года подтверждает резолюция горсовета. Правку рукописи описывает сам Смит. [2, 6, 73]' },
+      { year: '2022', short: 'Публичный кризис', title: 'Поступок на церемонии и ответственность',
+        mask: 'У Тревора Ноа Смит говорил о трудном моменте и назвал решение своим. Он обсуждал последствия для коллег.',
+        fact: 'Поступок зафиксирован на видео. В опросе Morning Consult около 66% из 2 210 взрослых американцев сочли его неуместным. [4, 19, 20]' },
+      { year: '2024–2026', short: 'Новые проекты', title: 'Возвращение в кино и музыку',
+        mask: 'В 2025 году Смит говорил, что работа над альбомом побудила пересмотреть представление о себе.',
+        fact: 'Вышли «Плохие парни до конца», Based on a True Story и Pole to Pole. Из релизов можно судить о продолжении работы. [16, 54, 59, 94]' }
+    ];
+
+    const RESPONDENTS = [
+      { code: 'Р1', trigger: 4, importance: 9, story: 'Замечание о работе команды при руководстве. На следующий день Р1 обсудил причины с коллегой наедине.' },
+      { code: 'Р2', trigger: 6, importance: 9, story: 'Публичная претензия к сотруднику. Р2 извинилась сначала лично, затем перед командой.' },
+      { code: 'Р3', trigger: 6, importance: 5, story: 'Решение руководителя привело к переделке работы. Р3 взял пять минут, вернулся и обсудил исправление с командой.' },
+      { code: 'Р4', trigger: 3, importance: 9, story: 'Клиент указал на ошибку в расчёте при коллегах. Позже Р4 предложила показать исходный расчёт.' }
+    ];
+
+    /* =====================================================================
+       APP STATE & LOCAL STORAGE
+    ===================================================================== */
+    const STORAGE_KEY = 'peresborka_3h_v2';
+
+    const defaultState = {
+      activeTab: 'seconds',
+      notes: {},
+      practice: {stage:'home', before:null, after:null, reply:'', history:[]},
+      months: {
+        loss: [], keep: [],
+        core: '', mask: '', anchor: '',
+        checks: [false, false, false, false, false]
+      },
+      audit: { mirrorName: '' },
+      caseView: {
+        triMode: 'both',
+        timelineIdx: 0,
+      }
+    };
+
+    let state = loadState();
+    let lastSaved = JSON.stringify(state);
+    let breathTimer = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          notes: { ...(parsed.notes || {}) },
+          practice: {
+            ...structuredClone(defaultState.practice),
+            reply: parsed.sos?.choice || '',
+            ...(parsed.practice || {})
+          },
+          months: { ...structuredClone(defaultState.months), ...(parsed.months || {}) },
+          audit: { ...structuredClone(defaultState.audit), ...(parsed.audit || {}) },
+          caseView: { ...structuredClone(defaultState.caseView), ...(parsed.caseView || {}) }
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        const previous = JSON.parse(lastSaved);
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        for (const [part, value] of Object.entries(state)) {
+          if (value && typeof value === 'object' && !Array.isArray(value)) {
+            const updated = {...stored[part]};
+            for (const [field, next] of Object.entries(value)) {
+              if (!(field in updated) || JSON.stringify(previous[part]?.[field]) !== JSON.stringify(next)) updated[field] = next;
+            }
+            stored[part] = updated;
+          } else if (!(part in stored) || previous[part] !== value) stored[part] = value;
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+        lastSaved = JSON.stringify(state);
+      } catch (e) {
+        // Ignore storage quota / privacy mode errors gracefully
+      }
+    }
+
+    /* =====================================================================
+       UTILITIES: TOAST & SAFE CLIPBOARD
+    ===================================================================== */
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(copied ? (successMsg || 'Скопировано') : 'Не удалось скопировать');
+      } catch (e) {
+        showToast('Не удалось скопировать');
+      }
+    }
+
+    /* =====================================================================
+       NAVIGATION
+    ===================================================================== */
+    function switchTab(tabId) {
+      stopBreathing();
+      state.activeTab = tabId;
+      saveState();
+      if (tabId !== 'seconds' && location.hash === '#seconds') {
+        history.replaceState(history.state, '', location.href.split('#')[0]);
+      }
+
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + tabId);
+      });
+      document.querySelectorAll('.nav-btn, .nav-mob-btn').forEach(b => {
+        const isActive = b.dataset.tab === tabId;
+        b.classList.toggle('active', isActive);
+        if (isActive) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+      if (tabId === 'seconds') setStage(state.practice.stage, false);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /* =====================================================================
+       TAB 1: SOS PAUSE PROTOCOL
+    ===================================================================== */
+    const stageOrder = ['before', 'breathe', 'reply', 'after'];
+    const validRating = n => Number.isInteger(n) && n >= 1 && n <= 10;
+
+    function openPractice() {
+      const current = state.practice.stage;
+      setStage(current === 'home' ? 'before' : current);
+    }
+
+    function setStage(stage, focus = true) {
+      stopBreathing();
+      state.practice.stage = stage;
+      saveState();
+      document.getElementById('practice-home').hidden = stage !== 'home';
+      document.getElementById('practice-work').hidden = stage === 'home';
+      document.querySelectorAll('[data-stage]').forEach(panel => {
+        panel.hidden = panel.dataset.stage !== stage;
+      });
+      if (stage === 'home') {
+        renderPracticeHistory();
+        if (focus) document.querySelector('.cover .action').focus({preventScroll:true});
+        return;
+      }
+      const index = stageOrder.indexOf(stage);
+      document.getElementById('work-progress').textContent = index >= 0 ? 'Шаг ' + (index + 1) + ' из 4' : '';
+      document.getElementById('work-back').textContent = index <= 0 ? 'На главную' : 'Назад';
+      document.getElementById('first-reply').value = state.practice.reply;
+      document.getElementById('review-reply').disabled = !state.practice.reply.trim();
+      document.getElementById('save-pair').disabled = !validRating(state.practice.after);
+      document.querySelectorAll('.rating button').forEach(button => {
+        const key = button.parentElement.dataset.rating;
+        button.setAttribute('aria-pressed', Number(button.value) === state.practice[key]);
+      });
+      if (stage === 'breathe' && state.activeTab === 'seconds') startBreathing();
+      if (stage === 'done') {
+        document.getElementById('result-reply').textContent = state.practice.reply;
+        for (const key of ['before', 'after']) document.getElementById('result-' + key).textContent = state.practice[key] + ' / 10';
+        const records = state.practice.history;
+        const average = records.reduce((sum, item) => sum + item.after - item.before, 0) / records.length;
+        document.getElementById('practice-history').textContent = 'Сохранённых пар: ' + records.length + '. Среднее изменение: ' + (average > 0 ? '+' : '') + average.toLocaleString('ru', {maximumFractionDigits:1}) + '.';
+      }
+      if (focus) {
+        window.scrollTo({top:0, behavior:'instant'});
+        document.querySelector('[data-stage="' + stage + '"] h2').focus({preventScroll:true});
+      }
+    }
+
+    function stopBreathing() {
+      clearInterval(breathTimer);
+      breathTimer = null;
+    }
+
+    function startBreathing() {
+      stopBreathing();
+      const visual = document.querySelector('.breath-visual');
+      const started = Date.now();
+      function tick() {
+        const seconds = Math.floor((Date.now() - started) / 1000);
+        const ended = seconds >= 30;
+        const inhale = seconds % 10 < 4;
+        visual.dataset.phase = ended ? 'rest' : inhale ? 'in' : 'out';
+        document.getElementById('breath-word').textContent = ended ? 'Готово' : inhale ? 'Вдох' : 'Выдох';
+        document.getElementById('breath-count').textContent = ended ? 'Три цикла пройдены' : 'Цикл ' + (Math.floor(seconds / 10) + 1) + ' из 3';
+        if (ended) stopBreathing();
+      }
+      tick();
+      breathTimer = setInterval(tick, 250);
+    }
+
+    function finishPractice() {
+      const p = state.practice;
+      if (p.stage !== 'after' || !validRating(p.before) || !validRating(p.after) || !p.reply.trim()) return;
+      p.history.push({before:p.before, after:p.after, reply:p.reply.trim()});
+      setStage('done');
+    }
+
+    function again() {
+      Object.assign(state.practice, {before:null, after:null, reply:''});
+      setStage('before');
+    }
+
+    function copyPractice() {
+      const p = state.practice;
+      copyTextSafe('Моя первая фраза: ' + p.reply + '\nНапряжение до паузы: ' + p.before + '/10. После: ' + p.after + '/10.');
+    }
+
+    function renderPracticeHistory() {
+      const records = state.practice.history;
+      const list = document.getElementById('record-items');
+      const archive = state.sos?.history || [];
+      document.getElementById('past-practices').hidden = !records.length && !archive.length;
+      list.replaceChildren();
+      for (const item of [...records].reverse()) {
+        const row = document.createElement('li');
+        row.textContent = item.before + ' → ' + item.after + ' из 10. ' + item.reply;
+        list.append(row);
+      }
+      document.getElementById('legacy-records').textContent = archive.length
+        ? 'Записи прежней версии (' + archive.length + ') исключены из среднего: шкалы тогда заполнялись автоматически.' : '';
+    }
+
+    function setupPractice() {
+      document.querySelectorAll('[data-rating]').forEach(group => {
+        for (let n = 1; n <= 10; n++) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.value = String(n);
+          button.textContent = String(n);
+          button.onclick = () => {
+            const key = group.dataset.rating;
+            state.practice[key] = n;
+            setStage(key === 'before' ? 'breathe' : 'after', key === 'before');
+          };
+          group.append(button);
+        }
+      });
+      const reply = document.getElementById('first-reply');
+      function saveReply() {
+        state.practice.reply = reply.value;
+        document.getElementById('review-reply').disabled = !reply.value.trim();
+        saveState();
+      }
+      reply.oninput = saveReply;
+      document.querySelectorAll('[data-phrase]').forEach(button => {
+        button.onclick = () => { reply.value = button.dataset.phrase; saveReply(); };
+      });
+      document.getElementById('work-back').onclick = () => {
+        const index = stageOrder.indexOf(state.practice.stage);
+        if (state.practice.stage === 'done') {
+          Object.assign(state.practice,{before:null,after:null,reply:''});
+        }
+        setStage(index <= 0 ? 'home' : stageOrder[index-1]);
+      };
+    }
+
+    // Контуры одной волны, построенные в координатах обложки.
+    function drawWave(phase = 0) {
+      const canvas = document.getElementById('wave-art');
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      if (!width || !height) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(ratio, ratio);
+      const ink = ctx.createLinearGradient(0, height, width, 0);
+      ink.addColorStop(0, '#275c52');
+      ink.addColorStop(.38, '#56a698');
+      ink.addColorStop(.65, '#d3efb1');
+      ink.addColorStop(.84, '#d0cc8f');
+      ink.addColorStop(1, '#719788');
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = Math.max(.75, width / 700);
+      const radius = Math.min(width * .31, height * .46);
+      const rings = Math.round(Math.max(24, Math.min(60, radius / 2.4)));
+      for (let ring = 0; ring < rings; ring++) {
+        const t = ring / (rings - 1);
+        ctx.beginPath();
+        for (let dot = 0; dot <= 180; dot++) {
+          const a = dot / 180 * 2 * Math.PI;
+          const shape = 1 + .21 * Math.sin(3 * a + 1.7 * t + phase) + .1 * Math.cos(2 * a - 2 * t - phase);
+          const r = radius * (.53 + .53 * t) * shape;
+          const x = r * Math.cos(a), y = r * Math.sin(a);
+          const px = width * .50 + x * 1.17 + y * .27 + (t - .5) * radius * .55;
+          const py = height * .48 + y * .79 - x * .26 + (t - .5) * radius * .42;
+          if (!dot) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.closePath();
+        ctx.globalAlpha = .52 + .45 * Math.sin(Math.PI * t);
+        ctx.stroke();
+      }
+    }
+
+    /* =====================================================================
+       TAB 2: TWO COLUMNS & 4C
+    ===================================================================== */
+    function renderColumns() {
+      ['loss', 'keep'].forEach(key => {
+        const list = document.getElementById(key + '-list');
+        list.innerHTML = '';
+        const items = state.months[key] || [];
+        if (items.length === 0) {
+          const empty = document.createElement('li');
+          empty.style.fontSize = '12.5px';
+          empty.style.color = 'var(--text-dim)';
+          empty.style.padding = '8px 2px';
+          empty.textContent = 'Пока пусто — добавьте хотя бы 1–2 пункта';
+          list.appendChild(empty);
+          return;
+        }
+        items.forEach((text, i) => {
+          const li = document.createElement('li');
+          li.className = 'col-item';
+          const span = document.createElement('span');
+          span.textContent = text;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'col-item-del';
+          del.setAttribute('aria-label', 'Удалить пункт');
+          del.textContent = '×';
+          del.onclick = () => removeColumnItem(key, i);
+          li.append(span, del);
+          list.appendChild(li);
+        });
+      });
+    }
+
+    function addColumnItem(key, preset) {
+      const input = document.getElementById(key + '-input');
+      const val = (preset !== undefined ? preset : input.value).trim();
+      if (!val) return;
+      if (!state.months[key].includes(val)) {
+        state.months[key].push(val);
+      }
+      if (preset === undefined) input.value = '';
+      saveState();
+      renderColumns();
+    }
+
+    function removeColumnItem(key, idx) {
+      state.months[key].splice(idx, 1);
+      saveState();
+      renderColumns();
+    }
+
+    const caseExamples = {
+      smith: {
+        title: 'Переход Смита на телевидение',
+        loss: 'Финансовая самостоятельность после налогового кризиса',
+        keep: 'Опыт выступлений и умение рассказывать истории'
+      },
+      r4: {
+        title: 'Смена роли в интервью Р4',
+        loss: 'Прежняя рабочая роль и близкие отношения',
+        keep: 'Умение собрать людей вокруг общего дела'
+      }
+    };
+    let previewExample;
+    function loadCaseExample(which) {
+      previewExample = caseExamples[which];
+      for (const key of ['title','loss','keep']) document.getElementById('example-' + key).textContent = previewExample[key];
+      document.getElementById('example-dialog').showModal();
+    }
+
+    function addExample() {
+      for (const key of ['loss','keep']) {
+        const value = previewExample[key];
+        if (!state.months[key].includes(value)) state.months[key].push(value);
+      }
+      saveState();
+      renderColumns();
+      document.getElementById('example-dialog').close();
+      showToast('Пункты добавлены в ваши колонки');
+    }
+
+    function showQR() {
+      document.getElementById('qr-dialog').showModal();
+    }
+
+    function syncMonthsInputs() {
+      document.getElementById('ip-core').value = state.months.core;
+      document.getElementById('ip-mask').value = state.months.mask;
+      document.getElementById('ip-anchor').value = state.months.anchor;
+      document.querySelectorAll('[data-c4]').forEach(cb => {
+        const i = Number(cb.dataset.c4);
+        cb.checked = !!state.months.checks[i];
+      });
+      renderColumns();
+      updatePhrase(false);
+      render4CBadge();
+    }
+
+    function getFullPhrase() {
+      const c = (state.months.core || '...').trim();
+      const m = (state.months.mask || '...').trim();
+      const a = (state.months.anchor || '...').trim();
+      return `Я — ${c}, который(ая) больше не ${m}, и выбирает ${a}.`;
+    }
+
+    function updatePhrase(persist = true) {
+      state.months.core = document.getElementById('ip-core').value;
+      state.months.mask = document.getElementById('ip-mask').value;
+      state.months.anchor = document.getElementById('ip-anchor').value;
+      document.getElementById('ip-preview').textContent = getFullPhrase();
+      if (persist) saveState();
+    }
+
+    function toggle4C(idx, checked) {
+      state.months.checks[idx] = checked;
+      saveState();
+      render4CBadge();
+    }
+
+    function render4CBadge() {
+      const done = state.months.checks.filter(Boolean).length;
+      const badge = document.getElementById('c4-badge');
+      badge.textContent = `${done} / 5 выполнено`;
+      badge.className = 'pill ' + (done === 5 ? 'pill-emerald' : done >= 3 ? 'pill-blue' : 'pill-amber');
+    }
+
+    function copyPhrase() {
+      copyTextSafe(getFullPhrase(), 'Интегративная фраза скопирована');
+    }
+
+    function downloadPhrasePng() {
+      try {
+        const canvas = document.getElementById('phrase-canvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#0B0E14');
+        grad.addColorStop(0.55, '#131A2C');
+        grad.addColorStop(1, '#0D1322');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.5)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+
+        ctx.fillStyle = '#818CF8';
+        ctx.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('PROSPERE · 3 ГОРИЗОНТА · ИНТЕГРАТИВНАЯ ФРАЗА', 76, 108);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 42px -apple-system, BlinkMacSystemFont, sans-serif';
+        wrapCanvasText(ctx, getFullPhrase(), 76, 200, W - 152, 58);
+
+        ctx.fillStyle = '#9AA4B8';
+        ctx.font = '500 22px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('НИУ ВШЭ · Prospere 2026 · Осознанное лидерство', 76, H - 78);
+
+        const link = document.createElement('a');
+        link.download = 'peresborka-integrative-phrase.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Карточка сохранена как PNG');
+      } catch (e) {
+        showToast('Не удалось сформировать PNG');
+      }
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, y);
+          line = words[n] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, y);
+    }
+
+    /* =====================================================================
+       TAB 4: CASE STUDY & R1-R4 INVESTIGATION
+    ===================================================================== */
+    function setTriMode(mode) {
+      state.caseView.triMode = mode;
+      saveState();
+      document.getElementById('tri-btn-both').className = 'seg-btn' + (mode === 'both' ? ' active' : '');
+      document.getElementById('tri-btn-mask').className = 'seg-btn' + (mode === 'mask' ? ' active-amber' : '');
+      document.getElementById('tri-btn-fact').className = 'seg-btn' + (mode === 'fact' ? ' active-emerald' : '');
+      renderTimeline();
+    }
+
+    function selectTimeline(idx) {
+      state.caseView.timelineIdx = idx;
+      saveState();
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const rail = document.getElementById('timeline-rail');
+      rail.innerHTML = TIMELINE_POINTS.map((pt, i) => `
+        <button type="button" class="tl-btn ${i === state.caseView.timelineIdx ? 'active' : ''}" onclick="selectTimeline(${i})">
+          <span class="tl-year">${pt.year}</span>
+          <span class="tl-tag">${pt.short}</span>
+        </button>
+      `).join('');
+
+      const cur = TIMELINE_POINTS[state.caseView.timelineIdx] || TIMELINE_POINTS[0];
+      const mode = state.caseView.triMode;
+      const panel = document.getElementById('timeline-panel');
+
+      let bodyHtml = '';
+      if (mode === 'both') {
+        bodyHtml = `
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="callout callout-amber">
+              <div style="font-size:11px; text-transform:uppercase; font-weight:700; letter-spacing:0.06em; margin-bottom:4px;">Рассказ Смита</div>
+              <div>${cur.mask}</div>
+            </div>
+            <div class="callout callout-emerald">
+              <div style="font-size:11px; text-transform:uppercase; font-weight:700; letter-spacing:0.06em; margin-bottom:4px;">Сверка источников</div>
+              <div>${cur.fact}</div>
+            </div>
+          </div>`;
+      } else if (mode === 'mask') {
+        bodyHtml = `
+          <div class="callout callout-amber" style="margin-top:12px;">
+            <div style="font-size:11px; text-transform:uppercase; font-weight:700; letter-spacing:0.06em; margin-bottom:4px;">Рассказ Смита</div>
+            <div>${cur.mask}</div>
+          </div>`;
+      } else {
+        bodyHtml = `
+          <div class="callout callout-emerald" style="margin-top:12px;">
+            <div style="font-size:11px; text-transform:uppercase; font-weight:700; letter-spacing:0.06em; margin-bottom:4px;">Сверка источников</div>
+            <div>${cur.fact}</div>
+          </div>`;
+      }
+
+      panel.innerHTML = `
+        <div class="card-soft">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:15px; color:#fff;">${cur.title}</strong>
+            <span class="pill pill-indigo">Эпизод ${state.caseView.timelineIdx + 1} из ${TIMELINE_POINTS.length}</span>
+          </div>
+          ${bodyHtml}
+        </div>`;
+    }
+
+    function renderH3Bars() {
+      document.getElementById('h3-bars').innerHTML = RESPONDENTS.map(r => `
+        <section class="card-soft stack-sm">
+          <h4>${r.code}</h4>
+          <p>${r.story}</p>
+          <p class="sub-meta">Серьёзность повода <strong>${r.trigger}/10</strong><br>
+          Важность задетого <strong>${r.importance}/10</strong></p>
+        </section>`).join('');
+    }
+
+    /* =====================================================================
+       BOOTSTRAP
+    ===================================================================== */
+    function init() {
+      setupPractice();
+      const canvas = document.getElementById('wave-art');
+      new ResizeObserver(() => drawWave()).observe(canvas);
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let frame = 0;
+      function animateCover() {
+        cancelAnimationFrame(frame);
+        drawWave();
+        if (motion.matches || document.hidden || !canvas.clientWidth) return;
+        const start = performance.now();
+        let last = 0;
+        function tick(now) {
+          if (document.hidden || motion.matches || !canvas.clientWidth) return;
+          const progress = Math.min(1, (now - start) / 4000);
+          if (now - last >= 40 || progress === 1) {
+            drawWave(0.65 * Math.sin(Math.PI * progress));
+            last = now;
+          }
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) animateCover();
+        else cancelAnimationFrame(frame);
+      }).observe(canvas);
+      motion.addEventListener('change', animateCover);
+      for (const dialog of document.querySelectorAll('dialog')) {
+        dialog.addEventListener('click', event => {
+          if (event.target !== dialog) return;
+          const box = dialog.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+        });
+      }
+
+      // Restore Tab 2
+      syncMonthsInputs();
+
+      // Restore Tab 3
+      document.querySelectorAll('[data-note]').forEach(field => {
+        const key = field.dataset.note;
+        field.value = state.notes[key] || '';
+        field.addEventListener('input', () => {
+          state.notes[key] = field.value;
+          saveState();
+        });
+      });
+      const previousAuditContact = document.getElementById('previous-audit-contact');
+      if (state.audit.mirrorName && !state.notes['audit-4']) {
+        previousAuditContact.textContent = 'Ранее записанный контакт: ' + state.audit.mirrorName;
+      }
+
+      // Restore Tab 4
+      renderH3Bars();
+      setTriMode(state.caseView.triMode);
+
+      // Ссылка с печатной карточки открывает упражнение даже при сохранённой вкладке.
+      if (location.hash === '#seconds') enterSharedPractice();
+      else switchTab(state.activeTab || 'seconds');
+
+      document.querySelectorAll('a[href="https://ciso-x.github.io/prospere/#seconds"]').forEach(link => {
+        link.addEventListener('click', event => {
+          if (new URL(link.href).origin !== location.origin) return;
+          event.preventDefault();
+          if (location.hash !== '#seconds') history.pushState(null, '', '#seconds');
+          enterSharedPractice();
+        });
+      });
+    }
+
+    function enterSharedPractice() {
+      const dialog = document.getElementById('qr-dialog');
+      if (dialog.open) dialog.close();
+      if (state.practice.stage === 'done') {
+        Object.assign(state.practice, {stage:'before', before:null, after:null, reply:''});
+      } else if (state.practice.stage === 'home') state.practice.stage = 'before';
+      switchTab('seconds');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#seconds') enterSharedPractice();
+    });
+  </script>
+</body>
+</html>
